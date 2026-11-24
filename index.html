@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 Love Horoscope</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;600;700;800&family=Noto+Sans+Symbols&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a festive, warm, grown-up promo for mature singles
+   IDEA a gilded astrolabe hung like a Christmas ornament in a pine-dark winter sky
+   PICTURE a large zodiac wheel that turns to put your sign at the top, gold on evergreen
+   COLOUR pine night ground, champagne gold support, cranberry accent, snow-white ink
+   TYPE Marcellus (engraved, celestial) + Manrope
+   LAYOUT laptop: title and controls left, wheel right; phone: title, wheel, controls */
+:root{color-scheme:dark;--bg:#0c241e;--deep:#081a15;--panel:#12322a;--line:#2a5246;--ink:#f6f1e6;--muted:#b4cbbf;--gold:#e9c97c;--gold2:#b8913f;--red:#8b1a2b;--red2:#6e1220}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.g{font-family:'Noto Sans Symbols','Segoe UI Symbol',sans-serif;font-variant-emoji:text}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,64px)}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:22px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--deep) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;padding:6px 0}
+.logo img{display:block;height:28px;width:auto}
+.navlinks{display:flex;gap:20px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.navlinks a{text-decoration:none;color:var(--muted)}
+.navlinks a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;border:0;font:700 16px Manrope,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.red{background:var(--red);color:#fff}
+.btn.red:hover{background:var(--red2)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--gold2)}
+.btn.ghost:hover{border-color:var(--gold)}
+.btn:focus-visible,.chip:focus-visible,select:focus-visible,summary:focus-visible,.seg:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{background:radial-gradient(ellipse at 75% 40%,#1b4a3c 0,var(--bg) 60%);position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lede{font-size:18px;color:var(--muted);margin:18px 0 28px;max-width:34em}
+.finder{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.finder h3{font-size:20px;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+label{font-size:14px;color:var(--muted);display:grid;gap:4px}
+select{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--deep);color:var(--ink)}
+.chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:16px}
+.chip{display:grid;justify-items:center;gap:2px;min-height:64px;padding:8px 2px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font:600 13px Manrope,sans-serif}
+.chip .g{font-size:22px;color:var(--gold);line-height:1.1}
+.chip:hover{border-color:var(--gold2)}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.chip[aria-pressed=true] .g{color:#fff}
+.wheelbox{position:relative;max-width:560px;width:100%;justify-self:center}
+.wheelbox svg{display:block;width:100%;height:auto;overflow:visible}
+#rot{transition:transform 1.1s cubic-bezier(.3,.9,.3,1);transform-origin:200px 200px}
+.gl{transition:transform 1.1s cubic-bezier(.3,.9,.3,1);transform-box:fill-box;transform-origin:center}
+.seg{cursor:pointer}
+.seg path{fill:#163d32;stroke:var(--gold2);stroke-width:.8;transition:fill .3s}
+.seg:hover path{fill:#1f4f41}
+.seg.on path{fill:var(--red)}
+.seg text{fill:var(--gold);font-size:24px}
+.seg.on text{fill:#fff}
+.reading{background:var(--deep)}
+.rhead{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:28px}
+.big{font-size:clamp(64px,8vw,96px);color:var(--gold);line-height:1}
+.meta{color:var(--muted);font-weight:600}
+.theme{font-family:Marcellus,serif;color:var(--gold);font-size:22px;margin-top:4px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(24px,4vw,48px)}
+.txt{display:grid;gap:22px;align-content:start}
+.txt h3{color:var(--gold);margin-bottom:6px;font-size:20px}
+.txt p{font-size:17px;max-width:62ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.side{display:grid;align-content:start}
+.cal{margin-top:clamp(28px,4vw,48px)}
+.vid{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#1d4a3d,var(--panel));border:1px dashed var(--gold2)}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.vph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:16px}
+.vph i{width:64px;height:64px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.vph i::after{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.vph b{font-family:Marcellus,serif;font-weight:400;font-size:20px}
+.vph span{color:var(--muted);font-size:14px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:170px;margin:18px 0 6px}
+.mb{display:grid;grid-template-rows:1fr auto;height:100%;gap:6px;text-align:center}
+.mb i{display:block;align-self:end;border-radius:6px 6px 2px 2px;background:var(--line)}
+.mb.pk i{background:linear-gradient(var(--gold),var(--gold2))}
+.mb span{font-size:13px;color:var(--muted)}
+.mb.pk span{color:var(--gold);font-weight:700}
+.note{font-size:14px;color:var(--muted)}
+.lucky{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.lucky div{border-top:1px solid var(--line);padding-top:10px}
+.lucky small{display:block;color:var(--muted);font-size:13px}
+.lucky b{font-family:Marcellus,serif;font-weight:400;font-size:20px}
+.share{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;align-items:center}
+#copied{color:var(--gold);font-weight:600}
+.compat{background:var(--bg)}
+.top3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 36px}
+.tm{background:linear-gradient(160deg,#1a4639,var(--panel));border:1px solid var(--gold2);border-radius:18px;padding:20px;display:grid;gap:6px}
+.tm .g{font-size:40px;color:var(--gold);line-height:1}
+.tm .sc{font-family:Marcellus,serif;font-size:40px;line-height:1}
+.tm .sc small{font-size:18px;color:var(--muted)}
+.tm em{font-style:normal;color:var(--gold);font-weight:700;font-size:14px}
+.list{display:grid;gap:8px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+details[open]{border-color:var(--gold2)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(7em,10em) minmax(0,1fr) 3.2em;gap:14px;align-items:center;padding:12px 16px;min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary .g{font-size:26px;color:var(--gold);text-align:center}
+summary .nm{font-weight:700}
+summary .nm small{display:block;font-weight:600;color:var(--muted);font-size:13px}
+.bar{height:10px;border-radius:99px;background:var(--deep);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--gold))}
+summary .pc{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+details p{padding:0 16px 16px 74px;color:var(--muted);max-width:80ch}
+details p b{color:var(--ink)}
+.cta{background:var(--red);text-align:center}
+.cta h2{max-width:20ch;margin:0 auto 14px}
+.cta p{max-width:46ch;margin:0 auto 26px;font-size:18px}
+.cta .btn{background:var(--ink);color:var(--red2)}
+.cta .btn:hover{background:#fff}
+.sky .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.facts div{border-left:2px solid var(--gold2);padding:4px 0 4px 16px}
+.facts b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:20px;color:var(--gold)}
+.facts span{color:var(--muted)}
+footer{background:var(--deep);border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){
+.hero .wrap{grid-template-columns:minmax(0,1fr)}
+.hero .ctl{display:contents}
+.hero h1{order:1}.hero .lede{order:2;margin-bottom:0}.wheelbox{order:3;max-width:440px}.finder{order:4}
+
+.cols,.sky .wrap{grid-template-columns:minmax(0,1fr)}
+.side{max-width:340px;width:100%;justify-self:center}
+}
+@media(max-width:600px){
+.chips{grid-template-columns:repeat(4,minmax(0,1fr))}
+.navlinks{display:none}
+.top3{grid-template-columns:minmax(0,1fr)}
+.facts{grid-template-columns:minmax(0,1fr)}
+summary{grid-template-columns:36px minmax(0,1fr) 3em;row-gap:6px}
+summary .bar{grid-column:2/4}
+details p{padding-left:16px}
+.months{height:130px;gap:3px}
+.mb span{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){#rot,.gl{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="https://www.datemyage.com/"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATUAAABECAYAAADgFqLUAAANzUlEQVR42u1d61XjSBO9cOb/iAgQEeCJwCYCMxEgIsATgeUIMBEgIhgTgUUEYyKwHAHaCPT9cGtXn0ePqn6oW1bXOTrsnrEtqbv6dj1uV10URVFAn+QAMvF3V7k+4cWm7AGEDf92D+Dd8vMtAcQN/5YAeDyDOXgFEHV8Jgaw8uqqJheaQa1JMgCpUNAPP+xOgVoO4Eb8tSGheD6cMaiFALYtc+DKXJyFXPY4qZEAtj2ABz/0zkggrAhbsh3BGE8JgFbOhV8bAwG1U4BLBLjN/RQ4IfeW5mJJXOxDl5g5F14GBmpVcNsAeBY7lBe7kvQ8DyFzsQ9VHpjAPROWnZcBglopCwB/AFz76RiVG7odybhGhi07Lw6CWrlrpx7YRuOGjsXtDIXlxZWZXwvDBzUPbONxQ8MRWSLLni08L6BTOlJ0p9UDcd2KnWYmuTgyAD/g09roidJRJxsAPx15lmSglI6wg6oCT++wb6llHddOgN+LWBBXYrfJJJRh6afmLN3QsbidgHqwPwDw5FXRrKV2B7UMUCyRBXKFqDsnWJ0un5zYS4CJbktB1nIZqqW21wDgmZgDLwz51tN93gRAbRkTnTjkhi4IAd/4zI6DBcKy+gWf7TRN42jbCKb+FI67iYJMWHsZY0K9+W0fzKfe7ZQaN8p6yD29Y/jZzxLYco3K4QVOZ0PDkS3MKYAJaCGdBJ6MexaUjgz0dHXgJxQuZPGW3u2EbipGjGOWGf7o1Hnw1N7FTuXZ1eftho7N7QyJoJYCOOAYK0uJQOmPEg6AfEsFq4nkhF6La8jK4NI7cN3QcIQb0pIxlqhwAl2jd6joXaBBZ8v7w2VKR5trMtNA7whwpF3MxBXW0BPKgpUJurOU4YllsiDESdKGXXdHLMJYlp2ZtLxDVnmHj57pBQCwBj0bquueiVj4ATHLrpppBCF88qHwzhn+n6YRiO8FBIrNlSEAi4TeTTr0btOgyyXoRiffvyNYotOTdau6doGCJtuiKGDgeiLe/6nh+0FRFMuiKL4KnvwpiuK25bmmhT557RiDUHyGK/uiKB6I47zX+D5Twv2WmsdvqfHZmi7qHDSN+QPx+881330mfneuce1NxbpW1bvbFv2aGbj/tmPtWge1CfH+vxsGRXWxPlsGNR2Lf1sUxbUGUNszlDroAGmqfBHHL+xBT6ljpLpxXCvom451GDBAtGss5h1zOGvQj62G+y+b3tH2gfYdkd4xqYldpBrcmwXsVH0NhOutI+Y001QIICEGrcOO2NGW6VaCUQ6eMhaBQbJsoljZdiMSBKfywXi/qaKL/UcTVSpkhAVKuWWEnCgx+d9193ehSkdGBAFUGljEmlPwzxYAbQb9FU6CHkijbdlQarYzk5hD6uefDNIwEsVxSzoAzzR3c2sxG32ryRDBCdXl2UVQ2xGBIKgE5OEoc54iz0RypgywqYLzJwM8khMQDRnfjRssljahWjP3hmqeJQ3PHBLvmXUkjN6IXsu95OZlk14jY9VxNqQnV+updcn3yuRHsFtHHgpnAiOYJX6qgvML0XquuqEBw+1MFbKUG2KoYsosVqCiH0tN+pUTTxjIWKO26TWmATWuAuaQQO10V1s0KEYqXnIh/mbg14Y/CAUrr5xocSY1V6qgWLlE6aZYQ+/WiGnhcpQ2Upz3XLOLtmCQZWWtNKqHwXFBAwP8uQzHiihXAC5wpJ7ETN1ZiO9eiTUxl5jzsozZDjJlmixnPzmp9OuW7OGX+O9AMcvYlA3dqmRjmPSVMuN3mjmaMbJGU4nM3FKSZrBXyFi9SmSPl8SsakCkNahQKR400Xq4utZGc1LJ7DZl0W8VnmnLyITXrWEq5enfOb90pMSNrKwqxNhVyy6+YhwehsXKDaUl81izs6c4khmTnkpBr4hWUciwAnR0H3/R2D8zUoyFxQwLU6eLzYkdTohz9NgS56TGWkPJeGUuPlenc6X1uKbO+ZBA7dCi5AfFzJMOgIWGZrYxYQH8IoCNjgPQueb4n64NIycu/HvCXN8ruPMPjExvCv0uNpXe8V3TM75LgNqcseF/athk710BtQlRkVXlwyKo3RPfMSF+bt1TdZN3TdnmWCLbiY7jWqqLnlLNOGvZZCJDMU5OwoDy2zeaaFU7ifVDzQq/adL7iQugFhKBZAf3XWFV4E4ZCz/VdE8Q3ZJckYf4onk8ddA7IgVXkNP6LjWU5e27lV5gSO/XjN9LCc846auct2pzigx0gt+sEkcIJX7DFHhTFHSPfoEUDKLsGvJWmomS7GsCsEQNbgsVlNaK2USO1QUFGk9brPJLk67cMj0qqsGyVtCt2uf8NpCCeikhnduV5g7hNqgFmi1FnQTfF2H1zMA/evUGczX58o4xK4PHLzXxMBWybcSwbmYwX+vupWXj+GQkVt40JFVQqf5hQyaXA+le/dnSGGR/Sr7zYsSVXkhaeCZlLemCRgrxqrmD8/ykoRfCugWIlsQxe3dhPC4HUFAvw98xtRDHg7lDALPAYesQho5QmUgONFmQOTNhQMlEpy3PvhhgCfGEqKcZjmerp+Kag154ITN0hJGt95eOlz0G/g6ahpYP5kIim3UuQj1CtTHodsrErO6ZVlpiuPWdifU01ZB4KMcnFdeG4U3FjoyFFUstYDbjWCtUGsgrO4hNcDkXYKNy1/q0ZjaMGv8B4fmzFkB2ubtZ3JEt3sBspZ03Iq/UOL7YSBQ8MxsaHyQOxiZikFMNHcJ1TfqEsDh/wX35EBvNwqLbWUfvmBF4e4ECOEwNVVeBRnJzW+PjR8bpAq5uzxQ28jX0xuLyvkHtlclSjyUCvFFPrg+YB3QnBKXMB2LVrRo6HGWajkLJWCmppgbDbwaPnpmW+xZQy3E8ZqczdJOJex5avKSQkKXXupl/69Hn/83c6U6tNEqAN7EIaIEGNvaTJVCQdUM3PZ6d7bLWuugdMwXqUMgAtQz6OZEhEYiijuNEmZgzHW50Ku536PA+FooWpnOgRuWQUegAE4snD3JFXtgbkX5QWhwfzG5AB0u9W6vzmlmMo5RuTGwoLrVkuoEHAyT1VMPG+KrB4kzF76fEeOeCaMD8YHgpIYCiaZy/GWq5NROXbJXOOpM2UKQxBIZLjrftODkh7lNVmgXhaFEolLRsqfcJO9lQOJSZXSjMc9ICRjPGgj9YihtW3eyVAtfsVN934v8/BUjlmi3oKkWLsiFMK9np2s9/Y7DTtwQ2vA5WfKywQCOxYx9aBgKSHC0wdqa3GksqZvB4ykD8piZzO6lh96cWgc0llzhRcK1eNNA41jBric6I1tq8JvgeEe+x0hzXXTPKFmWVhjxVy/+7ePeoQe8PMn0/+5KlxiKLT6LQ4VZDX8tAsoXY10mBwK3BsftqKfK311Dk0laB0FcDLRc5RVA5rQNNjlXA6G+7lSiG+WrwufcG9f6vlo0ulfNedATJdxIW20IieL2pOXaSS7Clwxqr9dFgdjPQ1CpvyLKTZLUninXw+iCf5gxLUKaVXmaZ2wiFJMrWtR4FGY6p5heif44ekhsTQ0qbGSZwhh7Y2POUaSLbpnArhll99n+IhsC1wex0bLgm47/AZhvUEhyzHqkDMQsq6RSGmsZ40TdPOw0gGDIqCCc9ZX45HkM1SUdpGl5uiK8iJlee/7zVBHarvo5S2QK1VFhnXHfsRdFM3ih+f6WJNlKW8skMsbsPIwe2hDFe7xpoHDHctESfmN8LK/zDFP91dMpwpFB8CYtoKVlZ2RSwbQSe5H2DWhkTuBNXKvkbd5JgkAgQjRTf4U5T4b93jb9VWrE/PKCx6vynDZ/jtr6zcSyM20rvRYOulfXhYvEMexyzw9dMYLvRtKGXLfl+VufxsgdTORaL9wrH4xCpphhcxnzx0ir8ED54pvBeJThmGt7lUQHcyo0iJDZkwYjoHWvFc56BZquw70P8dV21HjWHcMJKb9sHpt7fVCqCyMxvLH7jrzjjRVEUkUZFyitF6fKeOp4vGgL7mRjwtppbZcf0EP/xZMoF8cbINM1PSojnla5HCej8saCSuZpUMqhBBUB3FbdpRxxnCgn6jwWe25TQGCSTVPx5x+IvLXfZ57IJagHDkizHL8CxmEQEs1y6Xwqlk2aVNVSn9zuKpXpRFAXOpMrr5OQgrbdaxi37DjrGnSNFDfuQWwHwIfqJZz7afNlzATUvXk4t8ISQqBqDTC2A98LmEToPal7GaKVFDpangkFiaqhw3lnm6GMu3Hcr3tKl138vZyZdhUSzkQAap6hqtZDCDYAL8fcGxwTfFY4ZxgR6msF4S82LF4Zl8qfDshiLlRaA1vOT6y5OcYzPBYQM7U9vqXnxom6ZBJoY+TiD5ACItJYXAydrrJU+96Dm5ZystIhgPYyFnGySkuL0xuBBzcs5WWlDaePmkvwDMz1lcw9qXrzIy5zY0Pcwsgwwdey4gBZbLK3vQc3LKGRNPA86JvlkjN0DAwCpFJENfPbTixeYINqWVsOPEY7NFrz+CpvKMTzgv5M6k4aWiOg42+lBzYsXA0RbjIjGgZoM6M5S0ubg3U8vXmCEXJqNFNBKF3RhofLwwWc/vXiRswYWPuMJSkHSuMcG1ytP6fDixQzRFkPgVPUkK7EB5AYrWc9csYh9TM3LUK20/RDK4Dg4bkuNNdVSMcZOufce1LwM1UqLiAU8fXnzenCb4++m2CBmNjc4Fil10gr2oObFy7glqFRZvq5JvGRiY8hbejo4Jf8DoRjN8jAUypcAAAAASUVORK5CYII=" alt="DateMyAge" width="140" height="31"></a>
+  <div class="navlinks"><a href="#reading">Your forecast</a><a href="#compat">Compatibility</a><a href="#sky">The 2027 sky</a></div>
+  <a class="btn red" id="navcta" href="https://www.datemyage.com/">Join free</a>
+</div></nav>
+
+<header class="hero band"><div class="wrap">
+  <div class="ctl">
+    <h1>Your love horoscope for 2027</h1>
+    <p class="lede">Choose your sign to see what the stars hold for your love life next year, which months shine brightest, and who you match best with in 2027.</p>
+    <div class="finder">
+      <h3>Find your sign by birthday</h3>
+      <div class="row">
+        <label for="bm">Month<select id="bm"></select></label>
+        <label for="bd">Day<select id="bd"></select></label>
+        <button class="btn red" id="go" type="button">Show my forecast</button>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Or pick your sign"></div>
+    </div>
+  </div>
+  <div class="wheelbox"><svg id="wheel" viewBox="-10 -10 420 420" role="img" aria-label="Zodiac wheel"></svg></div>
+</div></header>
+
+<section class="reading band" id="reading"><div class="wrap">
+  <div class="cols">
+    <div>
+    <div class="rhead">
+    <div class="big g" id="rg"></div>
+    <div><h2 id="rn"></h2><div class="meta" id="rm"></div><div class="theme" id="rt"></div></div>
+  </div>
+    <div class="txt">
+      <div><h3>Your year in love</h3><p id="ro"></p></div>
+      <div><h3>If you're single</h3><p id="rs"></p></div>
+      <div><h3>If you're in a relationship</h3><p id="rc"></p></div>
+      <div class="share">
+    <a class="btn red" id="cta1" href="https://www.datemyage.com/">Find your 2027 match</a>
+    <button class="btn ghost" id="copy" type="button">Copy link to my forecast</button>
+    <span id="copied" aria-live="polite"></span>
+  </div>
+    </div>
+    </div>
+    <div class="side">
+    <div class="vid" id="vid"></div>
+    </div>
+    </div>
+      <div class="card cal">
+      <h3>Your romance calendar</h3>
+      <p class="note" id="rpk"></p>
+      <div class="months" id="months"></div>
+      <p class="note">Bar height follows Venus’s real 2027 path through your sign and your houses of romance and partnership, plus Jupiter’s blessing.</p>
+      <div class="lucky">
+        <div><small>Ruling planet</small><b id="lc"></b></div>
+        <div><small>Venus in your sign</small><b id="ln"></b></div>
+        <div><small>Date-night day</small><b id="ld"></b></div>
+      </div>
+</div>
+</div></section>
+
+<section class="compat band" id="compat"><div class="wrap">
+  <h2 id="ch"></h2>
+  <p class="lede" style="margin-bottom:0">How your sign pairs with every other sign in 2027. Tap any sign to read about the pairing.</p>
+  <div class="top3" id="top3"></div>
+  <div class="list" id="list"></div>
+</div></section>
+
+<section class="cta band"><div class="wrap">
+  <h2>Make 2027 the year you meet someone special</h2>
+  <p>DateMyAge brings together mature singles looking for a real connection. Your perfect sign could be one message away.</p>
+  <a class="btn" id="cta2" href="https://www.datemyage.com/">Find your perfect match now</a>
+</div></section>
+
+<section class="sky band" id="sky"><div class="wrap">
+  <div><h2>What shapes love in 2027</h2><p class="lede">The big planetary moves behind every forecast on this page.</p></div>
+  <div class="facts">
+    <div><b>Jupiter: Leo, then Virgo</b><span>Jupiter is in Leo until 26 July, then moves into Virgo until August 2028, shifting luck from bold romance to steady, practical love.</span></div>
+    <div><b>Saturn and Neptune in Aries</b><span>Both spend the whole year in Aries: dreams meet commitment, and serious intentions are rewarded. Saturn is retrograde 9 August to 23 December.</span></div>
+    <div><b>Five eclipses</b><span>6 February (annular solar, Aquarius), 20 February (Virgo), 18 July (Capricorn), 2 August (total solar, Leo) and 17 August (Aquarius).</span></div>
+    <div><b>No Venus retrograde</b><span>Venus, the planet of love, moves forward all year. Its next retrograde starts in May 2028.</span></div>
+    <div><b>Mercury retrograde, three times</b><span>9 February to 3 March, 10 June to 4 July and 7 to 28 October: good for reconnecting, less so for rushing big decisions.</span></div>
+    <div><b>Mars retrograde</b><span>From 10 January to 1 April, in Virgo and Leo. Passion simmers rather than boils, so take things slowly early in the year.</span></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>© 2027 DateMyAge. Horoscopes are for entertainment. Planetary dates: <a href="https://cafeastrology.com/astrology-of-2027.html">Cafe Astrology 2027 ephemeris</a>; compatibility follows the classical sign aspects.</span>
+  <span><a href="https://www.datemyage.com/">datemyage.com</a></span>
+</div></footer>
+
+<script>
+{
+const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MOF=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const EL=['Fire','Earth','Air','Water'];
+const S=[
+{k:'aries',n:'Aries',g:'♈',d:'Mar 21 – Apr 19',s:[2,21],t:'Romance in the first half',rp:'Mars',vn:'19 Apr – 14 May',ld:'Tuesday',
+o:'Saturn and Neptune spend all of 2027 in your sign, so you are redefining what you want from love and you won’t settle. Jupiter sits in Leo, your house of romance, until 26 July, making the first half of the year your warmest and most playful in over a decade.',
+si:'Use the first seven months: flirt, say yes to invitations, try something new. Mars is retrograde in Leo from 21 February to 1 April, so a past flame may reappear. Venus enters your sign on 19 April and brings real magnetism until 14 May.',
+co:'Plan fun together while Jupiter is in your romance zone. From 13 September to 7 October Venus moves through Libra, your partnership sector: a lovely window for a trip, an anniversary or a big promise.'},
+{k:'taurus',n:'Taurus',g:'♉',d:'Apr 20 – May 20',s:[3,20],t:'Love blooms from late summer',rp:'Venus',vn:'14 May – 8 Jun',ld:'Friday',
+o:'The first half of 2027 centres on home and family, with Jupiter in Leo, your fourth house. On 26 July Jupiter moves into Virgo, your house of romance, and stays for a year. From late summer, love, pleasure and creativity get a big lift.',
+si:'Venus, your ruling planet, is in your sign from 14 May to 8 June: your time to shine. From 26 July Jupiter opens your romance sector, and Venus follows into Virgo from 20 August to 13 September.',
+co:'Make home your shared project in the first half. Venus moves through Scorpio, your partnership sector, from 7 October to 1 November, which is ideal for deepening your commitment.'},
+{k:'gemini',n:'Gemini',g:'♊',d:'May 21 – Jun 20',s:[4,21],t:'New conversations, new connections',rp:'Mercury',vn:'8 Jun – 2 Jul',ld:'Wednesday',
+o:'Uranus in your sign keeps you curious and open to change. Jupiter in Leo, your communication sector, makes messages and first dates sparkle until 26 July. Saturn in your eleventh house shows which circles are worth keeping.',
+si:'Venus is in your sign from 8 June to 2 July, while Mercury is retrograde from 10 June to 4 July, so someone from your past may get in touch. The second half heats up: Mars is in Libra, your romance zone, from 15 July to 1 September, and Venus follows from 13 September to 7 October.',
+co:'Talk, travel and learn together in the first half. In January and again in November, Venus in Sagittarius, your partnership sector, brings warmth and generosity to your relationship.'},
+{k:'cancer',n:'Cancer',g:'♋',d:'Jun 21 – Jul 22',s:[5,21],t:'Knowing your worth',rp:'Moon',vn:'2 – 27 Jul',ld:'Monday',
+o:'Jupiter in Leo, your house of self-worth, helps you expect the same care you give others until 26 July. Saturn in Aries puts ambition in focus, so balance is key. When Jupiter enters Virgo, your social life and everyday contacts get livelier.',
+si:'Venus is in your sign from 2 to 27 July, your most attractive weeks of the year. The 18 July lunar eclipse in Capricorn, your partnership sector, can change how you choose a partner. October, with Venus in Scorpio, your romance zone, is great for dates.',
+co:'The 18 July eclipse may bring an important conversation to the surface. Venus passes through Capricorn, your partnership sector, from 3 February to 1 March and from 25 November to 19 December: lovely times for closeness.'},
+{k:'leo',n:'Leo',g:'♌',d:'Jul 23 – Aug 22',s:[6,23],t:'Your year to shine',rp:'Sun',vn:'27 Jul – 20 Aug',ld:'Sunday',
+o:'Jupiter is in your sign until 26 July, so luck, confidence and charm are on your side. On 2 August a total solar eclipse in Leo marks a powerful fresh start. Mars is retrograde in your sign from 21 February to 1 April: slow down rather than rush.',
+si:'January is lively, with Venus in Sagittarius, your romance zone, from 7 January to 3 February. Venus enters your sign on 27 July, just before the eclipse, and stays until 20 August. November brings Venus back to your romance zone.',
+co:'Eclipses in Aquarius, your partnership sector, on 6 February and 17 August bring key moments for your relationship. Use them to agree on your next chapter together.'},
+{k:'virgo',n:'Virgo',g:'♍',d:'Aug 23 – Sep 22',s:[7,23],t:'Stepping into the light',rp:'Mercury',vn:'20 Aug – 13 Sep',ld:'Wednesday',
+o:'The first half of 2027 is quiet and reflective, with Jupiter in your twelfth house. On 26 July Jupiter enters your sign for the first time in 12 years and stays until August 2028. Saturn in your eighth house deepens intimacy and trust.',
+si:'Venus moves through Pisces, your partnership sector, from 26 March to 19 April: a promising window to meet someone serious. From late July you are more visible than you have been in years, and Venus joins you in Virgo from 20 August to 13 September.',
+co:'The 20 February lunar eclipse in Virgo may bring a key conversation. Venus in Capricorn, your romance zone, from 3 February to 1 March and 25 November to 19 December keeps things tender.'},
+{k:'libra',n:'Libra',g:'♎',d:'Sep 23 – Oct 22',s:[8,23],t:'Serious about love',rp:'Venus',vn:'13 Sep – 7 Oct',ld:'Friday',
+o:'Saturn and Neptune sit in Aries, your partnership sector, all year. Relationships become more serious and more soulful at the same time, so this is a year for real commitment. Jupiter in Leo grows your circle of friends until late July.',
+si:'Friends and group events are your best route to love in the first half. Venus is in Aries, your partnership sector, from 19 April to 14 May, then in your own sign from 13 September to 7 October. Mercury is retrograde 7 to 28 October, so take time before big decisions.',
+co:'Define what commitment means to you both now. Mars in your sign from 15 July to 1 September brings passion and energy, and Venus in Aries in late April and early May is perfect for celebrating your partnership.'},
+{k:'scorpio',n:'Scorpio',g:'♏',d:'Oct 23 – Nov 21',s:[9,23],t:'Spring in your heart',rp:'Pluto and Mars',vn:'7 Oct – 1 Nov',ld:'Tuesday',
+o:'Jupiter in Leo lights up your career until late July, then moves into your sector of friends and community. Saturn in your sixth house asks for routines that leave room for love. The 2 August eclipse falls at the top of your chart.',
+si:'Spring is your season: Venus moves through Pisces, your romance zone, from 26 March to 19 April. From late July, friends and groups open new doors. Venus enters your sign on 7 October and stays until 1 November.',
+co:'Venus in Taurus, your partnership sector, from 14 May to 8 June is a lovely time to talk about commitment. In a busy year, keep date night sacred.'},
+{k:'sagittarius',n:'Sagittarius',g:'♐',d:'Nov 22 – Dec 21',s:[10,22],t:'Romance gets serious',rp:'Jupiter',vn:'7 Jan – 3 Feb, 1 – 25 Nov',ld:'Thursday',
+o:'Saturn and Neptune spend the year in Aries, your house of romance: love feels deep and dreamy, yet you will want proof before you commit. Your ruler Jupiter is in Leo until late July, favouring travel and new horizons, then rises to the top of your chart in Virgo.',
+si:'Travel and learning connect you with fascinating people. Venus visits your sign from 7 January to 3 February and again from 1 to 25 November, and passes through Aries, your romance zone, from 19 April to 14 May.',
+co:'Plan a big trip in the first half while Jupiter favours travel. Venus in Gemini, your partnership sector, from 8 June to 2 July is perfect for reconnecting.'},
+{k:'capricorn',n:'Capricorn',g:'♑',d:'Dec 22 – Jan 19',s:[11,22],t:'Deeper, not faster',rp:'Saturn',vn:'3 Feb – 1 Mar, 25 Nov – 19 Dec',ld:'Saturday',
+o:'Saturn in Aries puts home and roots first this year. Jupiter in Leo deepens intimacy until late July, then in Virgo widens your horizons. The 18 July lunar eclipse in your sign brings a personal turning point.',
+si:'Venus is in your sign from 3 February to 1 March, then in Taurus, your romance zone, from 14 May to 8 June. Enjoy someone’s company before making plans; trust grows at its own pace.',
+co:'Venus in Cancer, your partnership sector, from 2 to 27 July is the moment to talk about the future. Have honest money talks in the first half, and the second feels lighter.'},
+{k:'aquarius',n:'Aquarius',g:'♒',d:'Jan 20 – Feb 18',s:[0,20],t:'The year of the partner',rp:'Uranus and Saturn',vn:'1 – 26 Mar, from 19 Dec',ld:'Saturday',
+o:'Jupiter is in Leo, your partnership sector, until 26 July: one of your best times for commitment in twelve years. The annular eclipse in your sign on 6 February and the lunar eclipse on 17 August mark personal turning points.',
+si:'The first half brings people who feel like equals. Venus is in your sign from 1 to 26 March and in Gemini, your romance zone, from 8 June to 2 July. Mars in Leo from 21 February to 14 May adds passion, with some push and pull.',
+co:'A great year for a bigger step: moving in, getting engaged, or making a shared plan. Venus in Leo, your partnership sector, from 27 July to 20 August is the high point.'},
+{k:'pisces',n:'Pisces',g:'♓',d:'Feb 19 – Mar 20',s:[1,19],t:'Love takes centre stage',rp:'Neptune and Jupiter',vn:'26 Mar – 19 Apr',ld:'Thursday',
+o:'Saturn and Neptune in your house of values help you get clear on what you deserve. On 26 July Jupiter, your traditional ruler, enters Virgo, your partnership sector, for a year. The second half of 2027 is when love can really grow.',
+si:'Mercury is retrograde in your sign from 9 February to 3 March, so go slowly early on. Venus is in your sign from 26 March to 19 April, then in Cancer, your romance zone, from 2 to 27 July, just before Jupiter reaches your partnership sector.',
+co:'Venus in Virgo, your partnership sector, from 20 August to 13 September, with Jupiter there too, is the warmest stretch of the year for your relationship.'}
+];
+/* Video per sign: put a 9:16 video URL (mp4/webm) next to each sign; empty shows the placeholder */
+const VIDEO={aries:'sample-2027.mp4',taurus:'sample-2027.mp4',gemini:'sample-2027.mp4',cancer:'sample-2027.mp4',leo:'sample-2027.mp4',virgo:'sample-2027.mp4',libra:'sample-2027.mp4',scorpio:'sample-2027.mp4',sagittarius:'sample-2027.mp4',capricorn:'sample-2027.mp4',aquarius:'sample-2027.mp4',pisces:'sample-2027.mp4'};
+/* Venus ingresses 2027 (Cafe Astrology ephemeris), [month(0-based), day, sign index] */
+const VEN=[[0,1,7],[0,7,8],[1,3,9],[2,1,10],[2,26,11],[3,19,0],[4,14,1],[5,8,2],[6,2,3],[6,27,4],[7,20,5],[8,13,6],[9,7,7],[10,1,8],[10,25,9],[11,19,10]];
+const VW={0:100,4:95,6:90,8:70,2:55,10:55};
+const venusOn=(m,d)=>{let s=7;for(const v of VEN){if(m>v[0]||(m===v[0]&&d>=v[1]))s=v[2]}return s};
+const DIM=[31,28,31,30,31,30,31,31,30,31,30,31];
+const INT=S.map((_,i)=>DIM.map((n,m)=>{let t=0;for(let d=1;d<=n;d++){t+=VW[(venusOn(m,d)-i+12)%12]??30;const j=(m<6||(m===6&&d<26))?4:5;if([0,4,6].includes((j-i+12)%12))t+=12}return Math.round(t/n)}));
+const PEAK=INT.map(r=>r.map((v,m)=>[v,m]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]).sort((a,b)=>a-b));
+const DIST={0:[72,'Same sign','Mirror match','Two {A}s understand each other instantly. The trick is leaving room for each of you to shine.'],
+1:[56,'Neighbours','Gentle contrast','{A} and {B} sit side by side on the zodiac wheel, so you see the world quite differently. Patience turns that difference into fascination.'],
+2:[80,'Sextile','Easy chemistry','{EA} and {EB} feed each other. Astrologers read the sextile as the aspect of opportunity: conversation flows and sparks turn into plans.'],
+3:[58,'Square','Growth match','A square brings friction, and friction makes heat. Pick your battles and {A} and {B} can push each other to grow.'],
+4:[88,'Trine','Soulmate energy','Both {E} signs, {A} and {B} share the same instincts about love. The trine is the most harmonious pairing on the wheel.'],
+5:[50,'Quincunx','Curious pull','{A} and {B} share neither element nor mode, so this pairing asks for adjustment. Go slowly and stay curious.'],
+6:[76,'Opposition','Opposites attract','As opposite signs, {A} and {B} hold what the other is missing. Expect strong attraction and plenty to learn from each other.']};
+const NOTE={4:'With Jupiter in Leo until 26 July, the first half of 2027 favours this pairing.',5:'Jupiter enters Virgo on 26 July, so the second half of 2027 brings extra warmth.',0:'Saturn in Aries all year rewards this couple for honesty and steady effort.',10:'The Aquarius eclipses on 6 February and 17 August bring turning points.',6:'Saturn and Neptune in Libra’s partnership sector make this a year to get serious.'};
+const pair=(a,b)=>{
+  const raw=Math.abs(a-b),d=Math.min(raw,12-raw),base=DIST[d];
+  let shared=0,bm=0,bv=-1;for(let m=0;m<12;m++){const v=INT[a][m]+INT[b][m];if(INT[a][m]>=65&&INT[b][m]>=65)shared++;if(v>bv){bv=v;bm=m}}
+  const sc=Math.min(97,base[0]+Math.min(shared,4)*2);
+  let tx=base[3].replace(/\{A\}/g,S[a].n).replace(/\{B\}/g,S[b].n).replace('{EA}',EL[a%4]).replace('{EB}',EL[b%4].toLowerCase()).replace('{E}',EL[a%4].toLowerCase());
+  const nk=[4,5,0,10,6].find(k=>k===a||k===b);if(nk!==undefined)tx+=' '+NOTE[nk];
+  return {sc,asp:base[1],lab:base[2],tx,bm};
+};
+const $=id=>document.getElementById(id);
+const utm=k=>'https://www.datemyage.com/?utm_source=horoscope2027&utm_medium=landing&utm_campaign=zodiac2027&utm_content='+k;
+
+/* wheel */
+const C=200,R1=188,R0=138,pt=(r,a)=>[C+r*Math.cos(a*Math.PI/180),C+r*Math.sin(a*Math.PI/180)];
+let w='<circle cx="200" cy="200" r="206" fill="none" stroke="#b8913f" stroke-width="1"/><circle cx="200" cy="200" r="198" fill="#0f2c24" stroke="#e9c97c" stroke-width="1.5"/>';
+for(let t=0;t<72;t++){const a=t*5,[x1,y1]=pt(198,a),[x2,y2]=pt(t%6?193:189,a);w+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#b8913f" stroke-width="1"/>`}
+w+='<g id="rot">';
+S.forEach((s,i)=>{const a0=-105+i*30,a1=a0+30,[ax,ay]=pt(R1,a0),[bx,by]=pt(R1,a1),[cx,cy]=pt(R0,a1),[dx,dy]=pt(R0,a0),[gx,gy]=pt(163,a0+15);
+w+=`<g class="seg" data-i="${i}" tabindex="0" role="button" aria-label="${s.n}"><title>${s.n}</title><path d="M${ax},${ay}A${R1},${R1} 0 0 1 ${bx},${by}L${cx},${cy}A${R0},${R0} 0 0 0 ${dx},${dy}Z"/><text class="g gl" x="${gx}" y="${gy}" text-anchor="middle" dominant-baseline="central">${s.g}︎</text></g>`});
+w+='</g><circle cx="200" cy="200" r="132" fill="#0a211b" stroke="#b8913f" stroke-width="1"/>';
+let sd=7;for(let k=0;k<26;k++){sd=sd*16807%2147483647;const a=sd%360;sd=sd*16807%2147483647;const r=30+sd%92;const [x,y]=pt(r,a);if(Math.hypot(x-200,y-200)>28&&Math.abs(y-200)>48)w+=`<circle cx="${x}" cy="${y}" r="${1+(sd%3)*.5}" fill="#f6f1e6" opacity=".55"/>`}
+w+='<path d="M200 150 L204 168 L220 172 L204 176 L200 194 L196 176 L180 172 L196 168Z" fill="#e9c97c" transform="translate(0,-34) scale(1)" transform-origin="200 172"/>';
+w+='<text x="200" y="196" text-anchor="middle" font-family="Marcellus,serif" font-size="46" fill="#f6f1e6" id="wn"></text><text x="200" y="226" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" font-weight="600" fill="#b4cbbf" id="wd"></text><text x="200" y="262" text-anchor="middle" font-family="Marcellus,serif" font-size="22" fill="#e9c97c">2027</text>';
+$('wheel').innerHTML=w;
+
+$('chips').innerHTML=S.map((s,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="false"><span class="g">${s.g}︎</span>${s.n}</button>`).join('');
+$('bm').innerHTML=MOF.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+const fillDays=()=>{const m=+$('bm').value,n=[31,29,31,30,31,30,31,31,30,31,30,31][m],cur=+$('bd').value||1;$('bd').innerHTML=Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');$('bd').value=Math.min(cur,n)};
+const signOf=(m,d)=>{for(let i=0;i<12;i++){const [sm,sdy]=S[i].s,nx=S[(i+1)%12].s;if((m===sm&&d>=sdy)||(m===nx[0]&&d<nx[1]))return i}return 9};
+
+let rot=0;
+const show=(i,scroll)=>{
+  const s=S[i];
+  const target=-i*30;let diff=((target-rot)%360+540)%360-180;rot+=diff;
+  $('rot').style.transform=`rotate(${rot}deg)`;
+  document.querySelectorAll('.gl').forEach(g=>g.style.transform=`rotate(${-rot}deg)`);
+  document.querySelectorAll('.seg').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.i===i));
+  $('wn').textContent=s.n;$('wd').textContent=s.d;
+  $('rg').textContent=s.g+'︎';$('rn').textContent=s.n+' in 2027';
+  $('rm').textContent=s.d+' · '+EL[i%4]+' sign';$('rt').textContent=s.t;
+  const vu=VIDEO[s.k];const vb=$('vid');vb.textContent='';
+  if(vu){const v=document.createElement('video');v.src=vu;v.controls=true;v.playsInline=true;v.preload='metadata';v.poster='poster.jpg';v.setAttribute('aria-label',s.n+' 2027 video');vb.style.borderStyle='solid';vb.appendChild(v)}
+  else{vb.style.borderStyle='dashed';vb.innerHTML='<div class="vph"><i></i><b></b><span>Vertical video coming soon</span></div>';vb.querySelector('b').textContent=s.n+' in 2027';}
+  $('ro').textContent=s.o;$('rs').textContent=s.si;$('rc').textContent=s.co;
+  $('rpk').textContent='Your most romantic months: '+PEAK[i].map(m=>MOF[m]).join(', ')+'.';
+  $('months').innerHTML=MO.map((m,k)=>{const v=INT[i][k];return `<div class="mb${PEAK[i].includes(k)?' pk':''}"><i style="height:${v}%"></i><span>${m[0]}<span class="lng">${m.slice(1)}</span></span></div>`}).join('');
+  $('lc').textContent=s.rp;$('ln').textContent=s.vn;$('ld').textContent=s.ld;
+  $('ch').textContent=s.n+'’s love matches for 2027';
+  const ps=S.map((o,j)=>({j,...pair(i,j)})).filter(p=>p.j!==i).sort((a,b)=>b.sc-a.sc);
+  const self=pair(i,i);
+  $('top3').innerHTML=ps.slice(0,3).map((p,r)=>`<div class="tm"><em>${['Best match','Runner-up','Third place'][r]}</em><span class="g">${S[p.j].g}︎</span><h3>${S[p.j].n}</h3><div class="sc">${p.sc}<small>%</small></div><span class="note">${p.asp} · best month: ${MOF[p.bm]}</span></div>`).join('');
+  $('list').innerHTML=[...ps,{j:i,...self}].map(p=>`<details><summary><span class="g">${S[p.j].g}︎</span><span class="nm">${S[p.j].n}${p.j===i?' (same sign)':''}<small>${p.lab} · ${p.asp}</small></span><span class="bar"><i style="width:${p.sc}%"></i></span><span class="pc">${p.sc}%</span></summary><p>${p.tx} <b>Best month together: ${MOF[p.bm]}.</b></p></details>`).join('');
+  ['navcta','cta1','cta2'].forEach(id=>$(id).href=utm(s.k));
+  if(location.hash!=='#'+s.k)history.replaceState(null,'','#'+s.k);
+  $('copied').textContent='';
+  if(scroll)$('reading').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+};
+
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)show(+b.dataset.i,true)});
+$('wheel').addEventListener('click',e=>{const g=e.target.closest('.seg');if(g)show(+g.dataset.i,true)});
+$('wheel').addEventListener('keydown',e=>{const g=e.target.closest('.seg');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(+g.dataset.i,true)}});
+$('bm').addEventListener('change',fillDays);
+$('go').addEventListener('click',()=>show(signOf(+$('bm').value,+$('bd').value),true));
+$('copy').addEventListener('click',()=>{const u=location.href;try{navigator.clipboard.writeText(u).then(()=>$('copied').textContent='Link copied',()=>$('copied').textContent=u)}catch(e){$('copied').textContent=u}});
+const fromHash=()=>{const k=location.hash.slice(1),i=S.findIndex(s=>s.k===k);return i};
+window.addEventListener('hashchange',()=>{const i=fromHash();if(i>=0)show(i,false)});
+
+const now=new Date();$('bm').value=now.getMonth();fillDays();$('bd').value=now.getDate();
+const hi=fromHash();show(hi>=0?hi:signOf(now.getMonth(),now.getDate()),false);
+}
+</script>
+</body>
+</html>
