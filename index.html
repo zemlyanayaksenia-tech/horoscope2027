@@ -127,7 +127,7 @@ h3 { font-size: 22px; }
 
 .btn:focus-visible,
 .chip:focus-visible,
-summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.mxtg:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
 /* 3. HEADER ================================================================ */
 nav {
@@ -363,9 +363,55 @@ nav .wrap {
 .mxp { color: var(--gold); font: 400 clamp(48px, 5vw, 64px) Marcellus, serif; line-height: 1; white-space: nowrap; }
 .mxp small { color: var(--muted); font-size: 20px; }
 
-.ms .msh2 { margin: 14px 0 28px; color: var(--gold); font: 700 14px Manrope, sans-serif; }
+.ms .msh2 { margin: 6px 0 14px; color: var(--gold); font: 700 14px Manrope, sans-serif; }
 .mgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }   /* 3 profiles + "See all", full width */
 .mgrid .pf { width: auto; }
+.mgrid .more { min-height: 0; }
+
+/* "How to win…" toggle lives in the same grid as the cards:
+   ≤900px it is a full-width bar under them, ≥901px a 5th tile of the same size. */
+.mgrid .mxtg { grid-column: 1 / -1; }
+@media (min-width: 901px) {
+  .mgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .mgrid .mxtg {
+    grid-column: auto;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 18px;
+    text-align: center;
+  }
+  .mgrid .mxtg .mxi { font-size: 28px; }
+  .mgrid .mxtg .mxs { margin-left: 0; }
+  .mx .mxt { margin: 2px 0 12px; padding: 0 2px; }
+  /* Tiles: label centred, button pinned to the bottom on the same line as "Chat" */
+  .mgrid .more,
+  .mgrid .mxtg { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; padding: 16px 14px 14px; }
+  .mgrid .more > :first-child,
+  .mgrid .mxtg > :first-child { margin-top: auto; }
+  .mgrid .more .mgo,
+  .mgrid .mxtg .mxs { margin-top: auto !important; }
+  .mgrid .more .dots,
+  .mgrid .mxtg .mxi { display: flex; align-items: center; justify-content: center; height: 28px; line-height: 1; }
+  .mgrid .more b,
+  .mgrid .mxtg .mxi + span { min-height: 2.6em; display: flex; align-items: center; text-align: center; font-size: 16px; line-height: 1.3; }
+  /* Chat / See all / Show tips: one button size across the row */
+  .mgrid .pf .z2.np .chat,
+  .mgrid .more .mgo,
+  .mgrid .mxtg .mxs {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: min(132px, 100%);
+    height: 36px;
+    margin-top: 0;
+    padding: 0 10px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+}
 
 /* "More … singles · See all" */
 .more {
@@ -404,9 +450,11 @@ nav .wrap {
 .bigcta { display: flex; justify-content: center; margin-top: 28px; }
 .bigcta .btn { min-height: 60px; padding: 14px 40px; font-size: 20px; }
 
-/* 7. "HOW TO WIN … OVER" TIPS (details/summary) ============================ */
-.mxd { padding-top: 4px; }
-.mxd summary {
+/* 7. "HOW TO WIN … OVER" TIPS (toggle button + panel) ===================== */
+.mxtg {
+  width: 100%;
+  font-family: inherit;
+  text-align: left;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -422,9 +470,8 @@ nav .wrap {
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s;
 }
-.mxd summary::-webkit-details-marker { display: none; }
-.mxd summary:hover { background: rgba(233, 201, 124, 0.14); border-color: var(--gold); }
-.mxd[open] summary { border-color: var(--gold); }
+.mxtg:hover { background: rgba(233, 201, 124, 0.14); border-color: var(--gold); }
+.tips-open .mxtg { border-color: var(--gold); }
 .mxi { color: var(--gold); font-size: 18px; }
 .mxs {                  /* "Show tips / Hide" pill */
   display: inline-flex;
@@ -447,9 +494,9 @@ nav .wrap {
   transform: rotate(45deg) translateY(-2px);
   transition: transform 0.2s;
 }
-.mxd[open] .mxs i { transform: rotate(-135deg) translateY(-2px); }
-.mxs .cl, .mxd[open] .mxs .op { display: none; }
-.mxd[open] .mxs .cl { display: inline; }
+.tips-open .mxs i { transform: rotate(-135deg) translateY(-2px); }
+.mxs .cl, .tips-open .mxs .op { display: none; }
+.tips-open .mxs .cl { display: inline; }
 
 .mxt { max-width: 80ch; margin: 6px 0 12px; padding: 0 16px 16px 74px; color: var(--muted); font-size: 16px; }
 .tips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -482,6 +529,15 @@ nav .wrap {
 
 footer { background: var(--deep); border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+
+/* Main CTAs: same height and type size (Join free, See … matches, Click to open the chat,
+   Find your perfect match); width follows the label. */
+#navcta, #tcb, #openChat, #cta2 {
+  height: 56px;
+  min-height: 56px;
+  padding: 0 32px;
+  font-size: 18px;
+}
 
 /* 9. SIGN-UP / LOG-IN MODAL (light theme, Dating.com/DateMyAge form style) == */
 .su-ov {
@@ -799,14 +855,15 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .more .mgo { margin: 0; }
 
   /* Tips toggle: icon-only pill */
-  .mxd summary { gap: 8px; min-height: 48px; padding: 8px 8px 8px 12px; font-size: 14px; }
-  .mxd summary > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mxtg { gap: 8px; min-height: 48px; padding: 8px 8px 8px 12px; font-size: 14px; }
+  .mxtg > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mxs { padding: 6px 10px; }
-  .mxs .op, .mxs .cl, .mxd[open] .mxs .cl { display: none; }
+  .mxs .op, .mxs .cl, .tips-open .mxs .cl { display: none; }
   .mxt { padding-left: 16px; }
 
   /* Closing CTA */
   .cta .btn { padding: 14px 26px; font-size: 18px; }
+  #navcta { height: 44px; min-height: 44px; padding: 0 20px; font-size: 16px; }   /* compact in the phone header */
   .fwb { opacity: 0.6; }
 
   /* Modal: compact horizontal profile card */
@@ -1987,22 +2044,22 @@ window.PROFILES = [
           <div class="mgrid">
             ${people.map((p) => profileCard(p, { showScore: false, place: 'match_' + (r + 1) })).join('')}
             <a class="more" href="${esc(joinUrl())}" data-track="cta_click" data-track-click-section="see_all" data-track-sign="${s.key}">
-              <span class="dots">•••</span><b>More ${s.name} singles</b><span class="mgo">See all <i>→</i></span>
+              <span class="dots">•••</span><b>More ${s.name} singles</b><span class="mgo">See all</span>
             </a>
+            <button class="mxtg" type="button" aria-expanded="false" aria-controls="tips-${r}" data-track="tips_toggle" data-track-sign="${s.key}">
+              <span class="mxi">💡︎</span><span>How to win ${article(s.name)} ${s.name} over</span>
+              <span class="mxs"><span class="op">Show tips</span><span class="cl">Hide</span><i></i></span>
+            </button>
           </div>
         </div>
-        <details class="mxd" data-track-sign="${s.key}">
-          <summary data-track="tips_toggle" data-track-sign="${s.key}">
-            <span class="mxi">💡︎</span><span>How to win ${article(s.name)} ${s.name} over</span>
-            <span class="mxs"><span class="op">Show tips</span><span class="cl">Hide</span><i></i></span>
-          </summary>
+        <div class="mxd" id="tips-${r}" hidden>
           <p class="mxt">${m.click}</p>
           <div class="tips">
             <div><h4>How ${article(s.name)} ${s.name} talks</h4><p>${tips.talk}</p></div>
             <div><h4>First-message hook</h4><p>${tips.hook}</p></div>
             <div><h4>Date idea</h4><p>${tips.dateIdea}.</p></div>
           </div>
-        </details>
+        </div>
       </article>`;
     }).join('');
   }
@@ -2187,9 +2244,19 @@ window.PROFILES = [
     for (const [k, v] of Object.entries(el.dataset)) {
       if (k.startsWith('track') && k !== 'track') params[k.slice(5).replace(/^./, (c) => c.toLowerCase()).replace(/[A-Z]/g, (c) => '_' + c.toLowerCase())] = v;
     }
-    if (el.matches('summary')) params.open = !el.parentElement.open;
+    if (el.matches('.mxtg')) params.open = el.getAttribute('aria-expanded') !== 'true';  // state after the click
     DMA.track(el.dataset.track, params);
   }, true);
+
+  // "How to win … over" tips: tile/bar toggles the panel under the cards
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.mxtg');
+    if (!btn) return;
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', open);
+    btn.closest('.mx').classList.toggle('tips-open', open);
+    document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
+  });
 
   // Links that are not wired yet: block navigation so nothing points to a wrong page.
   document.addEventListener('click', (e) => {
