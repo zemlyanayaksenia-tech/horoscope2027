@@ -76,7 +76,8 @@ select{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border-radius
 .big{font-size:clamp(64px,8vw,96px);color:var(--gold);line-height:1}
 .meta{color:var(--muted);font-weight:600}
 .theme{font-family:Marcellus,serif;color:var(--gold);font-size:22px;margin-top:4px}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(24px,4vw,48px)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.cols .cal{margin-top:0}
 .txt{display:grid;gap:22px;align-content:start}
 .txt h3{color:var(--gold);margin-bottom:6px;font-size:20px}
 .txt p{font-size:17px;max-width:62ch}
@@ -143,7 +144,7 @@ details p b{color:var(--ink)}
 footer{background:var(--deep);border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
-.garland{position:absolute;left:0;right:0;top:0;height:120px;pointer-events:none;z-index:0}
+.garland{position:absolute;left:0;right:0;top:0;height:90px;pointer-events:none;z-index:0}
 .garland svg{width:100%;height:100%;display:block;overflow:visible}
 .hero .wrap{position:relative;z-index:1;padding-top:40px}
 .cta{position:relative;overflow:hidden;background-color:var(--red);background-image:radial-gradient(circle at 12% 30%,rgba(255,255,255,.07) 0 2px,transparent 3px),radial-gradient(circle at 70% 80%,rgba(255,255,255,.06) 0 2px,transparent 3px),radial-gradient(circle at 40% 60%,rgba(233,201,124,.10) 0 1.5px,transparent 2.5px);background-size:90px 90px,130px 130px,70px 70px}
@@ -159,7 +160,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .mrw{display:flex;gap:14px;width:max-content;align-items:stretch;animation:run 70s linear infinite}
 .trk:hover .mrw{animation-play-state:paused}
 @keyframes run{to{transform:translateX(-50%)}}
-.pf{width:200px;flex:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);display:block}
+.pf{cursor:pointer;width:200px;flex:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);display:block}
 .pf:hover{border-color:var(--gold2)}
 .pf .av{position:relative;aspect-ratio:1}
 .pf .av img{display:block;width:100%;height:100%;object-fit:cover}
@@ -195,7 +196,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .mtr{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
 .mtr::-webkit-scrollbar{display:none}
 .mrow{display:flex;gap:10px;width:max-content}
-.mp{scroll-snap-align:start;flex:none;display:flex;align-items:center;gap:10px;background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:6px 14px 6px 6px;text-decoration:none;color:var(--ink)}
+.mp{cursor:pointer;scroll-snap-align:start;flex:none;display:flex;align-items:center;gap:10px;background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:6px 14px 6px 6px;text-decoration:none;color:var(--ink)}
 .mp:hover{border-color:var(--gold2)}
 .mp img{width:52px;height:52px;border-radius:9px;object-fit:cover}
 .mp b{display:block;font-size:15px;white-space:nowrap}
@@ -213,10 +214,139 @@ details[open] .chev .cl{display:inline}
 details[open] .chev{background:var(--gold);color:var(--deep)}
 .lhint{color:var(--muted);font-size:15px;margin:0 0 10px}
 @media(max-width:600px){.chev .op,.chev .cl{display:none!important}.chev{padding:8px 10px}}
+.su-ov{position:fixed;inset:0;z-index:50;background:rgba(10,5,8,.72);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;overflow:auto}
+.su-ov[hidden]{display:none}
+.su-sw{text-align:center;font-size:13px;color:#666;margin:4px 0 0}
+.su-link{border:0;background:none;color:#8b1a2b;font:700 13px Manrope,sans-serif;cursor:pointer;padding:4px 2px;text-decoration:underline}
+.su-forgot{justify-self:center;color:#8b1a2b;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;margin-top:4px}
+.su{color-scheme:light;position:relative;width:min(960px,100%);background:linear-gradient(180deg,#fff,#fff1f1);color:#1c1c1f;border-radius:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);overflow:hidden;font-family:Manrope,system-ui,sans-serif;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.su-x{position:absolute;right:12px;top:10px;width:40px;height:40px;border:0;border-radius:50%;background:#fff;font-size:26px;line-height:1;cursor:pointer;color:#444;z-index:2}
+.su-form{padding:28px 28px 24px}
+.su-h{font:800 30px/1.15 Manrope,sans-serif;text-align:center;letter-spacing:-.02em;color:#111;margin:0 0 8px}
+.su-sub{text-align:center;color:#55555d;font-size:15px;max-width:34em;margin:0 auto 16px}
+.su-sub .su-link{font-size:15px;padding:0}
+.su-card{background:#fff;border:1px solid #eee;border-radius:14px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.06);display:grid;gap:8px}
+.su-l{font-size:12px;font-weight:700;color:#222}
+.su-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+.su-seg.three{grid-template-columns:1fr 1fr 1fr}
+.su-seg button{min-height:40px;border-radius:99px;border:0;background:#f2f2f4;font:600 14px Manrope,sans-serif;color:#333;cursor:pointer}
+.su-seg button[aria-pressed=true]{background:#8b1a2b;color:#fff}
+.su-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.su-f{display:grid;gap:4px}
+.su-f input{font:16px Manrope,sans-serif;min-height:42px;padding:0 12px;border:1px solid #ddd;border-radius:8px;width:100%;color:#111;background:#fff}
+.su-f input:focus{outline:2px solid #435b97;outline-offset:0;border-color:#435b97}
+.su-f.bad input{border-color:#8b1a2b;outline-color:#8b1a2b}
+.su-f em{font-style:normal;font-size:12px;color:#8b1a2b;min-height:0}
+.su-pw{position:relative;display:block}
+.su-pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;cursor:pointer;font-size:16px;color:#777;width:36px;height:36px}
+.su-chk{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#555;line-height:1.45;margin-top:4px}
+.su-chk input{margin-top:2px;width:16px;height:16px;flex:none}
+.su-chk a,.su-fine a{color:#2b6cd4}
+.su-btn{min-height:46px;border:0;border-radius:6px;background:#8b1a2b;color:#fff;font:800 13px Manrope,sans-serif;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;justify-content:center;align-items:center;margin-top:6px}
+.su-btn:disabled{background:#a9a9b3;cursor:not-allowed}
+.su-or{text-align:center;font-size:12px;color:#999}
+.su-g{display:flex;justify-content:center;align-items:center;gap:8px;min-height:46px;border:1px solid #ddd;border-radius:6px;font-weight:700;font-size:14px;color:#222;text-decoration:none;background:#fff}
+.su-g b{color:#4285f4;font-size:16px}
+.su-fine{font-size:11px;color:#777;text-align:center;margin:0}
+.su-dots{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#777;margin-top:6px}
+.su-dots i{width:8px;height:6px;border-radius:99px;background:#f3c3c7}.su-dots i.on{width:22px;background:#8b1a2b}
+.su-dots span{margin-left:6px}
+.su-pic{position:relative;background:linear-gradient(160deg,#ffe3e3,#ffd0d0);display:grid;place-items:center;padding:56px 30px 36px;align-content:center}
+.su-bub{position:absolute;background:#fff;border-radius:16px;padding:10px 14px;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.12);color:#222;z-index:1}
+.su-bubs{width:min(300px,90%);display:grid;gap:6px;justify-items:end;margin-top:14px}
+.su-bubs .su-bub{position:static;max-width:340px;line-height:1.4;border-radius:16px 16px 4px 16px;background:#8b1a2b;color:#fff}
+.su-bubs .b2{animation:bIn .4s 1s both}
+@keyframes bIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.su-bubs .b2{animation:none}}
+.su-pc{width:min(300px,90%);background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 20px 40px rgba(120,20,30,.22);color:#1c1c1f}
+.su-ph{position:relative;aspect-ratio:1}
+.su-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.su-bd{position:absolute;left:10px;top:10px;display:flex;gap:6px;align-items:center}
+.su-fire{width:30px;height:30px;border-radius:50%;background:#ff6b1a;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+.su-ver{display:grid;place-items:center;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)}
+.su-cnt{position:absolute;left:12px;bottom:10px;display:flex;align-items:center;gap:5px;color:#fff;font-size:15px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.su-cnt b{margin-right:8px}
+.su-pb{padding:12px 14px 14px}
+.su-nm{display:flex;align-items:center;gap:8px}
+.su-nm b{font-size:20px;font-weight:800;white-space:nowrap}
+.su-dot{width:10px;height:10px;border-radius:50%;background:#2ecc5b}
+.su-msg{margin-left:auto;border:2px solid #1f8fe0;color:#1f8fe0;border-radius:99px;padding:3px 12px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+.su-bio{margin:6px 0 0;font-size:14px;color:#55555d;line-height:1.4}
+.su-tp{display:block;margin-top:6px;font-size:12px;font-weight:700;color:#8b1a2b}
+@media(max-width:760px){.su{grid-template-columns:minmax(0,1fr)}.su-pic{order:-1;padding:22px 16px 16px;min-height:0}.su-pic{padding:56px 16px 16px}.su-pc{width:260px}.su-ph{aspect-ratio:16/11}.su-bubs{width:260px;margin-top:10px}.su-bubs .su-bub{font-size:12px;padding:8px 12px}.su-bio{display:none}.su-h{font-size:24px}.su-form{padding:18px 16px}.su-row{grid-template-columns:1fr}}
+.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding-top:44px}
+.picker h3{font-size:24px;margin-bottom:4px;text-align:left}
+.picker .chips{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin-top:12px}
+.picker .chip{min-height:70px;font-size:15px;gap:1px;padding:8px 4px}
+.picker .chip .g{font-size:26px}
+.chip small{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0}
+.chip[aria-pressed=true] small{color:#f6d9dd}
+.hero{padding-bottom:28px}
+#wheel{display:none!important}
+.hero.band{padding-top:clamp(20px,3vw,36px)}
+.hero h1{font-size:clamp(38px,4.6vw,60px)}
+.ticker .pf .av{aspect-ratio:5/4}
+.hero .lede{margin-bottom:0}
+.ticker{margin-top:22px}
+.ticker .th{margin-bottom:10px}
+.tcta{margin-top:18px!important}
+.ticker .pf{width:180px}
+.rtop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start;max-width:900px}
+.rtx{display:grid;gap:14px}
+.rtx>*{margin:0!important}
+.rtx h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1}
+.rtx .meta{margin-top:-6px!important}
+.rho{font-size:16px;margin-top:8px;max-width:70ch}
+#reading.band{padding-top:clamp(20px,3vw,36px)}
+.mxd{background:none;border:0;border-radius:0;padding-top:4px}
+.mxd summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 12px 10px 16px;color:var(--ink);font-weight:700;font-size:16px;grid-template-columns:none;border:1.5px solid var(--gold2);border-radius:14px;background:rgba(233,201,124,.06);cursor:pointer;transition:background .2s,border-color .2s}
+.mxd summary:hover{background:rgba(233,201,124,.14);border-color:var(--gold)}
+.mxd[open] summary{border-color:var(--gold)}
+.mxi{font-size:18px;color:var(--gold)}
+.mxs{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--deep);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:800;white-space:nowrap}
+.mxs i{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.mxd[open] .mxs i{transform:rotate(-135deg) translateY(-2px)}
+.mxs .cl,.mxd[open] .mxs .op{display:none}
+.mxd[open] .mxs .cl{display:inline}
+.mxd .mxt{margin:6px 0 12px}
+.rpk{margin-top:10px;color:var(--gold);font-weight:700}
+.mh{margin:clamp(22px,3vw,32px) 0 14px}
+#matches{display:grid;gap:22px}
+.mx{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:16px}
+.mx:first-child{border-color:var(--gold2)}
+.mxh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center}
+.mxh>.g{font-size:46px;color:var(--gold);line-height:1}
+.mxh em{font-style:normal;color:var(--gold);font-weight:700;font-size:14px}
+.mxh h3{font-size:30px}
+.mxh small{color:var(--muted);font-size:16px;font-weight:600}
+.mxn{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.mxp{font:400 clamp(48px,5vw,64px) Marcellus,serif;color:var(--gold);line-height:1}
+.mxp small{font-size:20px;color:var(--muted)}
+.mxp{white-space:nowrap}
+.mxt{font-size:16px;max-width:80ch}
+.mx .mtr .pf{width:190px}
+.pf .chat{background:var(--red);color:#fff;border-radius:99px;padding:8px 18px;font-size:14px;font-weight:800}
+.pf:hover .chat{background:#a32436}
+.pf .z2{align-items:center}
+.pf .z2.np .chat{flex:1;text-align:center;padding:10px;color:#fff}
+.bigcta{display:flex;justify-content:center;margin-top:28px}
+.bigcta .btn{font-size:20px;min-height:60px;padding:14px 40px}
+@media(max-width:600px){.rtop{grid-template-columns:auto minmax(0,1fr);gap:12px}.rtop .big{font-size:40px}.rtx h2{font-size:24px}.mxh>.g{font-size:34px}.mxh h3{font-size:24px}.mx{padding:16px}.mx .mtr .pf{width:160px}}
+.ms .msh2{margin:14px 0 28px;font:700 14px Manrope,sans-serif;color:var(--gold)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,190px);gap:12px}
+.mgrid .pf{width:auto}
+.more{display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;border:1.5px dashed var(--gold2);border-radius:18px;color:var(--ink);text-decoration:none;min-height:200px;padding:16px;transition:background .2s}
+.more:hover{background:rgba(233,201,124,.07)}
+.more .dots{font-size:28px;letter-spacing:4px;color:var(--gold);line-height:1}
+.more b{font-size:16px}
+.more small{color:var(--muted);font-size:13px}
+@media(max-width:600px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.picker{padding:14px}.picker .chips{gap:6px}.picker .chip{min-height:58px;font-size:12px}.picker .chip .g{font-size:22px}.chip small{display:none}.hero .lede{font-size:16px;margin-top:10px}.hero .wrap{padding-top:36px;gap:18px}.ticker .th span{display:block;margin:2px 0 0}}
 @media(max-width:900px){
 .hero .wrap{grid-template-columns:minmax(0,1fr)}
 .hero .ctl{display:contents}
-.hero h1{order:1}.hero .lede{order:2;margin-bottom:0}.wheelbox{order:3;max-width:440px}.finder{order:4}
+
 
 .cols,.sky .wrap{grid-template-columns:minmax(0,1fr)}
 .side{max-width:340px;width:100%;justify-self:center}
@@ -234,101 +364,159 @@ details p{padding-left:16px}
 .mb span{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){#rot,.gl{transition:none}html{scroll-behavior:auto}}
+@media(max-width:600px){
+.mx{gap:12px;padding:14px}
+.mxh{gap:10px;grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
+.mxh>.g{font-size:30px}
+.mxh em{font-size:12px;display:block;line-height:1.2}
+.mxn{display:block;line-height:1.1}
+.mxn h3{font-size:24px;line-height:1.1}
+.mxh small{display:block;font-size:13px;margin-top:2px}
+.mxp{font-size:40px}.mxp small{font-size:15px}
+.ms .msh2{margin:4px 0 12px}
+.mgrid{gap:10px}
+.mgrid .more{grid-column:1/-1;min-height:0;display:flex;flex-direction:row;justify-content:center;gap:10px;padding:14px}
+.more .dots{font-size:18px}.more small{display:none}
+.mxd summary{min-height:48px;padding:8px 8px 8px 12px;font-size:14px;gap:8px}
+.mxs{padding:6px 10px}.mxs .op,.mxs .cl{display:none!important}
+.mxd summary>span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.su-pic{padding:16px 16px 14px!important}.su-pc{width:100%!important;display:grid;grid-template-columns:96px minmax(0,1fr)}.su-ph{aspect-ratio:1!important}.su-cnt,.su-bd{display:none}.su-pb{padding:10px 12px}.su-nm b{font-size:17px}.su-msg{display:none}.su-bubs{width:100%!important}
+}
+@media(max-width:600px){
+.mgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mgrid .pf .on{display:none}
+.mgrid .pf .zb{width:30px;height:30px;font-size:16px;right:6px;bottom:6px;border-width:1.5px}
+.mgrid .pf .bd{padding:8px 8px 10px}
+.mgrid .pf .n2{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mgrid .pf .m2{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mgrid .pf .z2{margin-top:6px}
+.mgrid .pf .z2.np .chat{padding:7px;font-size:13px}
+.mgrid .pf .av{aspect-ratio:1}
+.su-ov{place-items:start center}
+}
+.mxp small{display:inline!important}
+.pf .chat{background:transparent!important;border:1.5px solid #c94a5c;color:#f6f1e6!important;padding:5px 14px;font-size:13px;font-weight:700}
+.pf:hover .chat{background:#8b1a2b!important;border-color:#8b1a2b}
+.pf .z2.np .chat{flex:0 0 auto;padding:5px 16px}
+@media(max-width:600px){.mgrid .pf .z2.np .chat{flex:1;padding:4px 6px;font-size:12px}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="logo" href="https://www.datemyage.com/"><img src="data:image/png;base64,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" alt="DateMyAge" width="140" height="31"></a>
-  <div class="navlinks"><a href="#reading">Your forecast</a><a href="#compat">Compatibility</a><a href="#sky">The 2027 sky</a></div>
-  <a class="btn red" id="navcta" href="https://www.datemyage.com/">Join free</a>
+  <div class="navlinks"><a href="#reading">Your forecast</a><a href="#matches">Your matches</a></div>
+  <a class="btn red" id="navcta" href="http://datemyage.com/lpf26?afid=1000033482&amp;utm_campaign=lp_astro2027">Join free</a>
 </div></nav>
 
 <header class="hero band"><div class="garland"><svg id="gar" aria-hidden="true"></svg></div><div class="wrap">
   <div class="ctl">
     <h1>Your love horoscope for 2027</h1>
-    <p class="lede">Choose your sign to see what the stars hold for your love life next year, which months shine brightest, and who you match best with in 2027.</p>
-    <div class="finder">
-      <h3>Find your sign by birthday</h3>
-      <div class="row">
-        <label for="bm">Month<select id="bm"></select></label>
-        <label for="bd">Day<select id="bd"></select></label>
-        <button class="btn red" id="go" type="button">Show my forecast</button>
-      </div>
-      <div class="chips" id="chips" role="group" aria-label="Or pick your sign"></div>
-    </div>
+    <p class="lede">See what the stars hold for your love life next year, which months shine brightest, and who you match best with in 2027.</p>
   </div>
-  <div class="wheelbox"><svg id="wheel" viewBox="-10 -10 420 420" role="img" aria-label="Zodiac wheel"></svg></div>
+  <div class="finder picker">
+    <h3>Choose your sign</h3>
+    <div class="chips" id="chips" role="group" aria-label="Choose your sign"></div>
+  </div>
+  <svg id="wheel" viewBox="-10 -10 420 420" aria-hidden="true" hidden></svg>
 </div>
 <div class="ticker" aria-label="Singles on DateMyAge">
   <div class="th"><b>Singles on DateMyAge right now</b> <span id="thm"></span></div>
   <div class="trk"><div class="mrw" id="row"></div></div>
-  <div class="tcta"><a class="btn red" href="#compat" id="tcb">See my 2027 compatibility</a></div>
+  <div class="tcta"><a class="btn red" href="#reading" id="tcb">See my 2027 compatibility</a></div>
 </div></header>
 
 <section class="reading band" id="reading"><div class="wrap">
-  <div class="cols">
-    <div>
-    <div class="rhead">
+  <div class="rtop">
     <div class="big g" id="rg"></div>
-    <div><h2 id="rn"></h2><div class="meta" id="rm"></div><div class="theme" id="rt"></div></div>
+    <div class="rtx">
+      <h2 id="rn"></h2>
+      <div class="meta" id="rm"></div>
+      <p class="rho" id="ro"></p>
+      <p class="rpk" id="rpk"></p>
+    </div>
   </div>
-    <div class="txt">
-      <div><h3>Your year in love</h3><p id="ro"></p></div>
-      <div><h3>If you're single</h3><p id="rs"></p></div>
-      <div><h3>If you're in a relationship</h3><p id="rc"></p></div>
-      <div class="share">
-    <a class="btn red" id="cta1" href="https://www.datemyage.com/">Find your 2027 match</a>
-  </div>
-    </div>
-    </div>
-    <div class="side">
-    <div class="vid" id="vid"></div>
-    </div>
-    </div>
-      <div class="card cal">
-      <h3>Your romance calendar</h3>
-      <p class="note" id="rpk"></p>
-      <div class="months" id="months"></div>
-      <p class="note">Bar height follows Venus’s real 2027 path through your sign and your houses of romance and partnership, plus Jupiter’s blessing.</p>
-      <div class="lucky">
-        <div><small>Ruling planet</small><b id="lc"></b></div>
-        <div><small>Venus in your sign</small><b id="ln"></b></div>
-        <div><small>Date-night day</small><b id="ld"></b></div>
-      </div>
-</div>
-</div></section>
-
-<section class="compat band" id="compat"><div class="wrap">
-  <h2 id="ch"></h2>
-  <p class="lede" style="margin-bottom:0">How your sign pairs with every other sign in 2027. Tap any sign to read about the pairing.</p>
-  <div class="top3" id="top3"></div>
-  <p class="lhint">Tap any sign to see chemistry, how they talk, a first-message hook and an online date idea.</p>
-  <div class="list" id="list"></div>
+  <h2 class="mh" id="ch"></h2>
+  <div id="matches"></div>
+  <div class="bigcta"><button class="btn red" type="button" id="openChat">Click to open the chat</button></div>
 </div></section>
 
 <section class="cta band"><span class="fwb" style="left:-40px;top:-30px;width:260px"><svg class="fw" viewBox="0 0 300 300" aria-hidden="true"><g stroke="#e9c97c" fill="#e9c97c" stroke-width="2" stroke-linecap="round" opacity="0.55"><line x1="188.5" y1="150.0" x2="260.0" y2="150.0"/><circle cx="266.0" cy="150.0" r="2.2"/><line x1="186.2" y1="163.2" x2="253.4" y2="187.6"/><circle cx="259.0" cy="189.7" r="2.2"/><line x1="179.5" y1="174.7" x2="234.3" y2="220.7"/><circle cx="238.9" cy="224.6" r="2.2"/><line x1="169.2" y1="183.3" x2="205.0" y2="245.3"/><circle cx="208.0" cy="250.5" r="2.2"/><line x1="156.7" y1="187.9" x2="169.1" y2="258.3"/><circle cx="170.1" cy="264.2" r="2.2"/><line x1="143.3" y1="187.9" x2="130.9" y2="258.3"/><circle cx="129.9" cy="264.2" r="2.2"/><line x1="130.8" y1="183.3" x2="95.0" y2="245.3"/><circle cx="92.0" cy="250.5" r="2.2"/><line x1="120.5" y1="174.7" x2="65.7" y2="220.7"/><circle cx="61.1" cy="224.6" r="2.2"/><line x1="113.8" y1="163.2" x2="46.6" y2="187.6"/><circle cx="41.0" cy="189.7" r="2.2"/><line x1="111.5" y1="150.0" x2="40.0" y2="150.0"/><circle cx="34.0" cy="150.0" r="2.2"/><line x1="113.8" y1="136.8" x2="46.6" y2="112.4"/><circle cx="41.0" cy="110.3" r="2.2"/><line x1="120.5" y1="125.3" x2="65.7" y2="79.3"/><circle cx="61.1" cy="75.4" r="2.2"/><line x1="130.7" y1="116.7" x2="95.0" y2="54.7"/><circle cx="92.0" cy="49.5" r="2.2"/><line x1="143.3" y1="112.1" x2="130.9" y2="41.7"/><circle cx="129.9" cy="35.8" r="2.2"/><line x1="156.7" y1="112.1" x2="169.1" y2="41.7"/><circle cx="170.1" cy="35.8" r="2.2"/><line x1="169.2" y1="116.7" x2="205.0" y2="54.7"/><circle cx="208.0" cy="49.5" r="2.2"/><line x1="179.5" y1="125.3" x2="234.3" y2="79.3"/><circle cx="238.9" cy="75.4" r="2.2"/><line x1="186.2" y1="136.8" x2="253.4" y2="112.4"/><circle cx="259.0" cy="110.3" r="2.2"/></g><g stroke="#ffffff" fill="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.35"><line x1="171.0" y1="150.0" x2="210.0" y2="150.0"/><circle cx="216.0" cy="150.0" r="2.2"/><line x1="168.2" y1="160.5" x2="202.0" y2="180.0"/><circle cx="207.2" cy="183.0" r="2.2"/><line x1="160.5" y1="168.2" x2="180.0" y2="202.0"/><circle cx="183.0" cy="207.2" r="2.2"/><line x1="150.0" y1="171.0" x2="150.0" y2="210.0"/><circle cx="150.0" cy="216.0" r="2.2"/><line x1="139.5" y1="168.2" x2="120.0" y2="202.0"/><circle cx="117.0" cy="207.2" r="2.2"/><line x1="131.8" y1="160.5" x2="98.0" y2="180.0"/><circle cx="92.8" cy="183.0" r="2.2"/><line x1="129.0" y1="150.0" x2="90.0" y2="150.0"/><circle cx="84.0" cy="150.0" r="2.2"/><line x1="131.8" y1="139.5" x2="98.0" y2="120.0"/><circle cx="92.8" cy="117.0" r="2.2"/><line x1="139.5" y1="131.8" x2="120.0" y2="98.0"/><circle cx="117.0" cy="92.8" r="2.2"/><line x1="150.0" y1="129.0" x2="150.0" y2="90.0"/><circle cx="150.0" cy="84.0" r="2.2"/><line x1="160.5" y1="131.8" x2="180.0" y2="98.0"/><circle cx="183.0" cy="92.8" r="2.2"/><line x1="168.2" y1="139.5" x2="202.0" y2="120.0"/><circle cx="207.2" cy="117.0" r="2.2"/></g></svg></span><span class="fwb" style="right:-30px;bottom:-50px;width:300px"><svg class="fw" viewBox="0 0 300 300" aria-hidden="true"><g stroke="#ffffff" fill="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.35"><line x1="185.0" y1="150.0" x2="250.0" y2="150.0"/><circle cx="256.0" cy="150.0" r="2.2"/><line x1="182.3" y1="163.4" x2="242.4" y2="188.3"/><circle cx="247.9" cy="190.6" r="2.2"/><line x1="174.7" y1="174.7" x2="220.7" y2="220.7"/><circle cx="225.0" cy="225.0" r="2.2"/><line x1="163.4" y1="182.3" x2="188.3" y2="242.4"/><circle cx="190.6" cy="247.9" r="2.2"/><line x1="150.0" y1="185.0" x2="150.0" y2="250.0"/><circle cx="150.0" cy="256.0" r="2.2"/><line x1="136.6" y1="182.3" x2="111.7" y2="242.4"/><circle cx="109.4" cy="247.9" r="2.2"/><line x1="125.3" y1="174.7" x2="79.3" y2="220.7"/><circle cx="75.0" cy="225.0" r="2.2"/><line x1="117.7" y1="163.4" x2="57.6" y2="188.3"/><circle cx="52.1" cy="190.6" r="2.2"/><line x1="115.0" y1="150.0" x2="50.0" y2="150.0"/><circle cx="44.0" cy="150.0" r="2.2"/><line x1="117.7" y1="136.6" x2="57.6" y2="111.7"/><circle cx="52.1" cy="109.4" r="2.2"/><line x1="125.3" y1="125.3" x2="79.3" y2="79.3"/><circle cx="75.0" cy="75.0" r="2.2"/><line x1="136.6" y1="117.7" x2="111.7" y2="57.6"/><circle cx="109.4" cy="52.1" r="2.2"/><line x1="150.0" y1="115.0" x2="150.0" y2="50.0"/><circle cx="150.0" cy="44.0" r="2.2"/><line x1="163.4" y1="117.7" x2="188.3" y2="57.6"/><circle cx="190.6" cy="52.1" r="2.2"/><line x1="174.7" y1="125.3" x2="220.7" y2="79.3"/><circle cx="225.0" cy="75.0" r="2.2"/><line x1="182.3" y1="136.6" x2="242.4" y2="111.7"/><circle cx="247.9" cy="109.4" r="2.2"/></g><g stroke="#e9c97c" fill="#e9c97c" stroke-width="2" stroke-linecap="round" opacity="0.6"><line x1="169.2" y1="150.0" x2="205.0" y2="150.0"/><circle cx="211.0" cy="150.0" r="2.2"/><line x1="165.6" y1="161.3" x2="194.5" y2="182.3"/><circle cx="199.4" cy="185.9" r="2.2"/><line x1="155.9" y1="168.3" x2="167.0" y2="202.3"/><circle cx="168.9" cy="208.0" r="2.2"/><line x1="144.1" y1="168.3" x2="133.0" y2="202.3"/><circle cx="131.1" cy="208.0" r="2.2"/><line x1="134.4" y1="161.3" x2="105.5" y2="182.3"/><circle cx="100.6" cy="185.9" r="2.2"/><line x1="130.8" y1="150.0" x2="95.0" y2="150.0"/><circle cx="89.0" cy="150.0" r="2.2"/><line x1="134.4" y1="138.7" x2="105.5" y2="117.7"/><circle cx="100.6" cy="114.1" r="2.2"/><line x1="144.1" y1="131.7" x2="133.0" y2="97.7"/><circle cx="131.1" cy="92.0" r="2.2"/><line x1="155.9" y1="131.7" x2="167.0" y2="97.7"/><circle cx="168.9" cy="92.0" r="2.2"/><line x1="165.6" y1="138.7" x2="194.5" y2="117.7"/><circle cx="199.4" cy="114.1" r="2.2"/></g></svg></span><span class="fwb" style="right:22%;top:8px;width:110px"><svg class="fw" viewBox="0 0 300 300" aria-hidden="true"><g stroke="#e9c97c" fill="#e9c97c" stroke-width="2" stroke-linecap="round" opacity="0.55"><line x1="188.5" y1="150.0" x2="260.0" y2="150.0"/><circle cx="266.0" cy="150.0" r="2.2"/><line x1="186.2" y1="163.2" x2="253.4" y2="187.6"/><circle cx="259.0" cy="189.7" r="2.2"/><line x1="179.5" y1="174.7" x2="234.3" y2="220.7"/><circle cx="238.9" cy="224.6" r="2.2"/><line x1="169.2" y1="183.3" x2="205.0" y2="245.3"/><circle cx="208.0" cy="250.5" r="2.2"/><line x1="156.7" y1="187.9" x2="169.1" y2="258.3"/><circle cx="170.1" cy="264.2" r="2.2"/><line x1="143.3" y1="187.9" x2="130.9" y2="258.3"/><circle cx="129.9" cy="264.2" r="2.2"/><line x1="130.8" y1="183.3" x2="95.0" y2="245.3"/><circle cx="92.0" cy="250.5" r="2.2"/><line x1="120.5" y1="174.7" x2="65.7" y2="220.7"/><circle cx="61.1" cy="224.6" r="2.2"/><line x1="113.8" y1="163.2" x2="46.6" y2="187.6"/><circle cx="41.0" cy="189.7" r="2.2"/><line x1="111.5" y1="150.0" x2="40.0" y2="150.0"/><circle cx="34.0" cy="150.0" r="2.2"/><line x1="113.8" y1="136.8" x2="46.6" y2="112.4"/><circle cx="41.0" cy="110.3" r="2.2"/><line x1="120.5" y1="125.3" x2="65.7" y2="79.3"/><circle cx="61.1" cy="75.4" r="2.2"/><line x1="130.7" y1="116.7" x2="95.0" y2="54.7"/><circle cx="92.0" cy="49.5" r="2.2"/><line x1="143.3" y1="112.1" x2="130.9" y2="41.7"/><circle cx="129.9" cy="35.8" r="2.2"/><line x1="156.7" y1="112.1" x2="169.1" y2="41.7"/><circle cx="170.1" cy="35.8" r="2.2"/><line x1="169.2" y1="116.7" x2="205.0" y2="54.7"/><circle cx="208.0" cy="49.5" r="2.2"/><line x1="179.5" y1="125.3" x2="234.3" y2="79.3"/><circle cx="238.9" cy="75.4" r="2.2"/><line x1="186.2" y1="136.8" x2="253.4" y2="112.4"/><circle cx="259.0" cy="110.3" r="2.2"/></g><g stroke="#ffffff" fill="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.35"><line x1="171.0" y1="150.0" x2="210.0" y2="150.0"/><circle cx="216.0" cy="150.0" r="2.2"/><line x1="168.2" y1="160.5" x2="202.0" y2="180.0"/><circle cx="207.2" cy="183.0" r="2.2"/><line x1="160.5" y1="168.2" x2="180.0" y2="202.0"/><circle cx="183.0" cy="207.2" r="2.2"/><line x1="150.0" y1="171.0" x2="150.0" y2="210.0"/><circle cx="150.0" cy="216.0" r="2.2"/><line x1="139.5" y1="168.2" x2="120.0" y2="202.0"/><circle cx="117.0" cy="207.2" r="2.2"/><line x1="131.8" y1="160.5" x2="98.0" y2="180.0"/><circle cx="92.8" cy="183.0" r="2.2"/><line x1="129.0" y1="150.0" x2="90.0" y2="150.0"/><circle cx="84.0" cy="150.0" r="2.2"/><line x1="131.8" y1="139.5" x2="98.0" y2="120.0"/><circle cx="92.8" cy="117.0" r="2.2"/><line x1="139.5" y1="131.8" x2="120.0" y2="98.0"/><circle cx="117.0" cy="92.8" r="2.2"/><line x1="150.0" y1="129.0" x2="150.0" y2="90.0"/><circle cx="150.0" cy="84.0" r="2.2"/><line x1="160.5" y1="131.8" x2="180.0" y2="98.0"/><circle cx="183.0" cy="92.8" r="2.2"/><line x1="168.2" y1="139.5" x2="202.0" y2="120.0"/><circle cx="207.2" cy="117.0" r="2.2"/></g></svg></span><div class="wrap">
   <h2>Make 2027 the year you meet someone special</h2>
   <p>DateMyAge brings together mature singles looking for a real connection. Your perfect sign could be one message away.</p>
-  <a class="btn" id="cta2" href="https://www.datemyage.com/">Find your perfect match now</a>
+  <a class="btn" id="cta2" href="http://datemyage.com/lpf26?afid=1000033482&amp;utm_campaign=lp_astro2027">Find your perfect match now</a>
 </div></section>
 
-<section class="sky band" id="sky"><div class="wrap">
-  <div><h2>What shapes love in 2027</h2><p class="lede">The big planetary moves behind every forecast on this page.</p></div>
-  <div class="facts">
-    <div><i class="pi"><span class="g">♃︎</span></i><b>Jupiter: Leo, then Virgo</b><span>Jupiter is in Leo until 26 July, then moves into Virgo until August 2028, shifting luck from bold romance to steady, practical love.</span></div>
-    <div><i class="pi"><span class="g">♄︎♆︎</span></i><b>Saturn and Neptune in Aries</b><span>Both spend the whole year in Aries: dreams meet commitment, and serious intentions are rewarded. Saturn is retrograde 9 August to 23 December.</span></div>
-    <div><i class="pi"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="10" fill="#e9c97c"/><circle cx="20" cy="13" r="9.5" fill="#0c241e"/></svg></i><b>Five eclipses</b><span>6 February (annular solar, Aquarius), 20 February (Virgo), 18 July (Capricorn), 2 August (total solar, Leo) and 17 August (Aquarius).</span></div>
-    <div><i class="pi"><span class="g">♀︎</span></i><b>No Venus retrograde</b><span>Venus, the planet of love, moves forward all year. Its next retrograde starts in May 2028.</span></div>
-    <div><i class="pi"><span class="g">☿︎</span></i><b>Mercury retrograde, three times</b><span>9 February to 3 March, 10 June to 4 July and 7 to 28 October: good for reconnecting, less so for rushing big decisions.</span></div>
-    <div><i class="pi"><span class="g">♂︎</span></i><b>Mars retrograde</b><span>From 10 January to 1 April, in Virgo and Leo. Passion simmers rather than boils, so take things slowly early in the year.</span></div>
-  </div>
-</div></section>
 
 <footer class="band"><div class="wrap">
   <span>© 2027 DateMyAge. Horoscopes are for entertainment. Planetary dates: <a href="https://cafeastrology.com/astrology-of-2027.html">Cafe Astrology 2027 ephemeris</a>; compatibility follows the classical sign aspects.</span>
   <span><a href="https://www.datemyage.com/">datemyage.com</a></span>
 </div></footer>
 
+<div class="su-ov" id="su" hidden>
+  <div class="su" role="dialog" aria-modal="true" aria-labelledby="suT">
+    <button class="su-x" type="button" id="suX" aria-label="Close">×</button>
+    <div class="su-form">
+      <div class="su-step" id="st1">
+        <h2 class="su-h" id="suT">Meet people who truly get you</h2>
+        <p class="su-sub" id="suS1">No pressure to impress. Show up as you are and let a simple hello turn into something more.</p>
+        <div class="su-card">
+          <div class="su-l">I am a</div>
+          <div class="su-seg" id="sIam"><button type="button" data-v="m">Man</button><button type="button" data-v="w">Woman</button></div>
+          <div class="su-l">I am looking for</div>
+          <div class="su-seg three" id="sLook"><button type="button" data-v="m">Man</button><button type="button" data-v="a">Both</button><button type="button" data-v="w">Woman</button></div>
+          <div class="su-row">
+            <label class="su-f"><span class="su-l">My name is</span><input id="sName" type="text" autocomplete="given-name" placeholder="Your name"><em id="eName"></em></label>
+            <label class="su-f"><span class="su-l">I was born on</span><input id="sBd" type="text" inputmode="numeric" placeholder="MM/DD/YYYY" maxlength="10"><em id="eBd"></em></label>
+          </div>
+          <label class="su-chk"><input type="checkbox" id="sTerms"><span>I have read, understand and agree to the <a href="https://www.datemyage.com/">Terms &amp; Conditions</a>, <a href="https://www.datemyage.com/">Privacy Policy</a>, <a href="https://www.datemyage.com/">Refund and Cancellation Policy</a> and <a href="https://www.datemyage.com/">Content Policy</a>.</span></label>
+          <button class="su-btn" type="button" id="sNext" disabled>Continue</button>
+          <div class="su-dots"><i class="on"></i><i></i><span>Step 1 of 2</span></div>
+          <p class="su-sw">Already have an account? <button type="button" class="su-link" data-to="4">Log in</button></p>
+        </div>
+      </div>
+      <div class="su-step" id="st2" hidden>
+        <h2 class="su-h">Create your account</h2>
+        <p class="su-sub" id="suS2">Almost done! Add your email and password to start chatting with real people.</p>
+        <div class="su-card">
+          <label class="su-f"><span class="su-l">Email</span><input id="sEm" type="email" autocomplete="email" placeholder="e.g. john@email.com"><em id="eEm"></em></label>
+          <label class="su-f"><span class="su-l">Password</span><span class="su-pw"><input id="sPw" type="password" autocomplete="new-password"><button type="button" id="sEye" aria-label="Show password">👁︎</button></span><em id="ePw"></em></label>
+          <button class="su-btn" type="button" id="sGo" disabled>Sign up with email</button>
+          <div class="su-or">or</div>
+          <a class="su-g" href="https://www.datemyage.com/"><b>G</b> Sign up with Google</a>
+          <p class="su-fine">By signing up you confirm that you are at least 18 years old and allowed to use DateMyAge under the laws of your country.</p>
+          <div class="su-dots"><i></i><i class="on"></i><span>Step 2 of 2</span></div>
+          <p class="su-sw">Already have an account? <button type="button" class="su-link" data-to="4">Log in</button></p>
+        </div>
+      </div>
+      <div class="su-step" id="st4" hidden>
+        <h2 class="su-h">Login to DateMyAge</h2>
+        <p class="su-sub" id="suS4">Welcome back! Log in to get back to your conversations.</p>
+        <div class="su-card">
+          <label class="su-f"><span class="su-l">Email</span><input id="lEm" type="email" autocomplete="email" placeholder="e.g. john@email.com"><em id="elEm"></em></label>
+          <label class="su-f"><span class="su-l">Password</span><span class="su-pw"><input id="lPw" type="password" autocomplete="current-password"><button type="button" id="lEye" aria-label="Show password">👁︎</button></span><em id="elPw"></em></label>
+          <a class="su-forgot" href="https://www.datemyage.com/">Forgot your password?</a>
+          <button class="su-btn" type="button" id="lGo" disabled>Log in</button>
+          <div class="su-or">or</div>
+          <a class="su-g" href="https://www.datemyage.com/"><b>G</b> Log in with Google</a>
+          <p class="su-sw">New here? <button type="button" class="su-link" data-to="1">Join DateMyAge</button></p>
+        </div>
+      </div>
+      <div class="su-step" id="st3" hidden>
+        <h2 class="su-h">You’re in!</h2>
+        <p class="su-sub" id="suDone"></p>
+        <a class="su-btn" style="display:flex;text-decoration:none" href="https://www.datemyage.com/" id="suChat">Open chat</a>
+      </div>
+    </div>
+    <div class="su-pic">
+      
+      <div class="su-pc">
+        <div class="su-ph"><img id="suImg" alt=""><span class="su-bd"><span class="su-fire"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1-.5-2-1-3 2 1 4 3.5 4 6.5A6 6 0 0 1 6 14.5C6 9 12 7 12 2z" fill="#fff"/></svg></span><span class="su-ver"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 1l2.6 2.2 3.4-.4 1 3.3 3 1.7-1 3.2 1 3.2-3 1.7-1 3.3-3.4-.4L12 23l-2.6-2.2-3.4.4-1-3.3-3-1.7 1-3.2-1-3.2 3-1.7 1-3.3 3.4.4z" fill="#1f8fe0"/><path d="M7.5 12.2l3 3 6-6.2" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="su-cnt"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 7h3l2-2.5h6L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="#fff" stroke-width="1.8"/></svg><b id="suPh">7</b><svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><b id="suVd">3</b></span></div>
+        <div class="su-pb"><div class="su-nm"><b id="suNm"></b><i class="su-dot"></i><span class="su-msg">Message</span></div><p class="su-bio" id="suBio"></p><small class="su-tp" id="suTp"></small></div>
+      </div>
+      <div class="su-bubs"><div class="su-bub b1" id="suB1">Hi!</div><div class="su-bub b2">How are you?</div></div>
+    </div>
+  </div>
+</div>
 <script>
 {
 const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -385,7 +573,6 @@ si:'Mercury is retrograde in your sign from 9 February to 3 March, so go slowly 
 co:'Venus in Virgo, your partnership sector, from 20 August to 13 September, with Jupiter there too, is the warmest stretch of the year for your relationship.'}
 ];
 /* Video per sign: put a 9:16 video URL (mp4/webm) next to each sign; empty shows the placeholder */
-const VIDEO={aries:'sample-2027.mp4',taurus:'sample-2027.mp4',gemini:'sample-2027.mp4',cancer:'sample-2027.mp4',leo:'sample-2027.mp4',virgo:'sample-2027.mp4',libra:'sample-2027.mp4',scorpio:'sample-2027.mp4',sagittarius:'sample-2027.mp4',capricorn:'sample-2027.mp4',aquarius:'sample-2027.mp4',pisces:'sample-2027.mp4'};
 /* Venus ingresses 2027 (Cafe Astrology ephemeris), [month(0-based), day, sign index] */
 const VEN=[[0,1,7],[0,7,8],[1,3,9],[2,1,10],[2,26,11],[3,19,0],[4,14,1],[5,8,2],[6,2,3],[6,27,4],[7,20,5],[8,13,6],[9,7,7],[10,1,8],[10,25,9],[11,19,10]];
 const VW={0:100,4:95,6:90,8:70,2:55,10:55};
@@ -410,7 +597,8 @@ const pair=(a,b)=>{
   return {sc,asp:base[1],lab:base[2],tx,bm};
 };
 const $=id=>document.getElementById(id);
-const utm=k=>'https://www.datemyage.com/?utm_source=horoscope2027&utm_medium=landing&utm_campaign=zodiac2027&utm_content='+k;
+const JOIN='http://datemyage.com/lpf26?afid=1000033482&utm_campaign=lp_astro2027';
+const utm=k=>JOIN;
 
 /* wheel */
 const C=200,R1=188,R0=138,pt=(r,a)=>[C+r*Math.cos(a*Math.PI/180),C+r*Math.sin(a*Math.PI/180)];
@@ -425,9 +613,7 @@ w+='<path d="M200 150 L204 168 L220 172 L204 176 L200 194 L196 176 L180 172 L196
 w+='<text x="200" y="196" text-anchor="middle" font-family="Marcellus,serif" font-size="46" fill="#f6f1e6" id="wn"></text><text x="200" y="226" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" font-weight="600" fill="#b4cbbf" id="wd"></text><text x="200" y="262" text-anchor="middle" font-family="Marcellus,serif" font-size="22" fill="#e9c97c">2027</text>';
 $('wheel').innerHTML=w;
 
-$('chips').innerHTML=S.map((s,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="false"><span class="g">${s.g}︎</span>${s.n}</button>`).join('');
-$('bm').innerHTML=MOF.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
-const fillDays=()=>{const m=+$('bm').value,n=[31,29,31,30,31,30,31,31,30,31,30,31][m],cur=+$('bd').value||1;$('bd').innerHTML=Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');$('bd').value=Math.min(cur,n)};
+$('chips').innerHTML=S.map((s,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="false"><span class="g">${s.g}︎</span>${s.n}<small>${s.d}</small></button>`).join('');
 const signOf=(m,d)=>{for(let i=0;i<12;i++){const [sm,sdy]=S[i].s,nx=S[(i+1)%12].s;if((m===sm&&d>=sdy)||(m===nx[0]&&d<nx[1]))return i}return 9};
 
 let rot=0;
@@ -447,13 +633,21 @@ const FRD={0:85,1:66,2:88,3:58,4:90,5:55,6:72};
 const frS=(a,b)=>{const r=Math.abs(a-b),d=Math.min(r,12-r);return Math.min(96,FRD[d]+((a+b)%4))};
 const dist=(a,b)=>{const r=Math.abs(a-b);return Math.min(r,12-r)};
 const mstrip=b=>{const L=[...MEN.filter(m=>m[3]===b),...MEN.filter(m=>m[3]!==b)].slice(0,8);
-  return `<div class="ms"><div class="msh"><h4>${S[b].n} singles online now</h4><span class="mnav"><button type="button" class="nvb" data-d="-1" aria-label="Previous profiles">‹</button><button type="button" class="nvb" data-d="1" aria-label="Next profiles">›</button></span></div><div class="mtr"><div class="mrow">${L.map(m=>`<a class="mp" href="https://www.datemyage.com/"><img src="${UIMG[m[4]]}" alt="" loading="lazy"><span><b>${m[0]}, ${m[1]}</b><small><i></i>${S[m[3]].n} · ${m[2]}</small></span></a>`).join('')}</div></div></div>`};
+  return `<div class="ms"><div class="msh"><h4>${S[b].n} singles online now</h4><span class="mnav"><button type="button" class="nvb" data-d="-1" aria-label="Previous profiles">‹</button><button type="button" class="nvb" data-d="1" aria-label="Next profiles">›</button></span></div><div class="mtr"><div class="mrow">${L.map(m=>`<div role="button" tabindex="0" class="mp" data-p="${MEN.indexOf(m)}"><img src="${UIMG[m[4]]}" alt="" loading="lazy"><span><b>${m[0]}, ${m[1]}</b><small><i></i>${S[m[3]].n} · ${m[2]}</small></span></div>`).join('')}</div></div></div>`};
 const cdetail=(a,b,p)=>{const d=dist(a,b),nb=S[b].n;
   const bars=[['Overall',p.sc],['Sexual chemistry',chemS(a,b)],['Friendship',frS(a,b)]];
   return `<div class="dt"><p>${p.tx}</p><div class="sub">${bars.map(([l,v])=>`<div><span>${l}</span><b class="bar"><i style="width:${v}%"></i></b><em>${v}%</em></div>`).join('')}</div><div class="cw"><div><h4>Where you click</h4><p>${CLICK[d]}</p></div><div><h4>Watch out for</h4><p>${WATCH[d]}</p></div></div><div class="tips"><div><h4>How ${/^[AEIOU]/.test(nb)?'an':'a'} ${nb} talks</h4><p>${TALK[b]}</p></div><div><h4>First-message hook</h4><p>${MSG[b]}</p></div><div><h4>Date idea</h4><p>${DATEI[b]}.</p></div></div>${mstrip(b)}<div class="dd"><a class="btn red" href="https://www.datemyage.com/">Discover ${nb} singles</a></div></div>`};
-const drawMen=cur=>{$('thm').textContent='· match with '+S[cur].n;$('row').innerHTML=[...MEN,...MEN].map((m,j)=>`<a class="pf" href="https://www.datemyage.com/" tabindex="${j<MEN.length?0:-1}"><div class="av"><img src="${UIMG[m[4]]}" alt="" loading="lazy"><span class="on"><i></i>Online</span><span class="zb g">${S[m[3]].g}\uFE0E</span></div><div class="bd"><div class="n2">${m[0]}, ${m[1]}</div><div class="m2">${m[2]}</div><div class="z2"><span>${S[m[3]].n}</span><span class="zp"><b>${pair(cur,m[3]).sc}%</b><small>match</small></span></div></div></a>`).join('')};
+let CS=0,TOPM=null;
+let SG=MEN.map(m=>m[3]),ORD={};const sg=m=>SG[MEN.indexOf(m)];
+const card=(m,cur,dup,np)=>`<div role="button" class="pf" data-p="${MEN.indexOf(m)}" tabindex="${dup?-1:0}"><div class="av"><img src="${UIMG[m[4]]}" alt="" loading="lazy"><span class="on"><i></i>Online</span><span class="zb g">${S[sg(m)].g}\uFE0E</span></div><div class="bd"><div class="n2">${m[0]}, ${m[1]}</div><div class="m2">${m[2]} · ${S[sg(m)].n}</div><div class="z2${np?' np':''}">${np?'':`<span class="zp"><b>${pair(cur,sg(m)).sc}%</b><small>match</small></span>`}<span class="chat">Chat</span></div></div></div>`;
+const drawMen=cur=>{CS=cur;$('thm').textContent='· match with '+S[cur].n;$('row').innerHTML=[...MEN.map(m=>card(m,cur,0)),...MEN.map(m=>card(m,cur,1))].join('')};
 const show=(i,scroll)=>{
-  drawMen(i);$('tcb').textContent=`See ${S[i].n} compatibility for 2027`;
+  {const top=S.map((o,j)=>({j,sc:pair(i,j).sc})).filter(p=>p.j!==i).sort((a,b)=>b.sc-a.sc).slice(0,3).map(p=>p.j);
+   SG=MEN.map(m=>m[3]);ORD={};const used=new Set();
+   const pool=()=>MEN.map((m,k)=>k).filter(k=>!used.has(k)&&!top.includes(MEN[k][3]));
+   for(const b of top){let got=MEN.map((m,k)=>k).filter(k=>MEN[k][3]===b&&!used.has(k)).slice(0,3);got.forEach(k=>used.add(k));
+     while(got.length<3){const f=pool()[0];if(f===undefined)break;used.add(f);SG[f]=b;got.push(f)}ORD[b]=got}}
+  drawMen(i);$('tcb').textContent=`See ${S[i].n} matches for 2027`;
   const s=S[i];
   const target=-i*30;let diff=((target-rot)%360+540)%360-180;rot+=diff;
   $('rot').style.transform=`rotate(${rot}deg)`;
@@ -461,22 +655,17 @@ const show=(i,scroll)=>{
   document.querySelectorAll('.seg').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));
   document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.i===i));
   $('wn').textContent=s.n;$('wd').textContent=s.d;
-  $('rg').textContent=s.g+'︎';$('rn').textContent=s.n+' in 2027';
-  $('rm').textContent=s.d+' · '+EL[i%4]+' sign';$('rt').textContent=s.t;
-  const vu=VIDEO[s.k];const vb=$('vid');vb.textContent='';
-  if(vu){const v=document.createElement('video');v.src=vu;v.controls=true;v.playsInline=true;v.preload='metadata';v.poster='poster.jpg';v.setAttribute('aria-label',s.n+' 2027 video');vb.style.borderStyle='solid';vb.appendChild(v)}
-  else{vb.style.borderStyle='dashed';vb.innerHTML='<div class="vph"><i></i><b></b><span>Vertical video coming soon</span></div>';vb.querySelector('b').textContent=s.n+' in 2027';}
-  $('ro').textContent=s.o;$('rs').textContent=s.si;$('rc').textContent=s.co;
-  $('rpk').textContent='Your most romantic months: '+PEAK[i].map(m=>MOF[m]).join(', ')+'.';
-  $('months').innerHTML=MO.map((m,k)=>{const v=INT[i][k];return `<div class="mb${PEAK[i].includes(k)?' pk':''}"><i style="height:${v}%"></i><span>${m[0]}<span class="lng">${m.slice(1)}</span></span></div>`}).join('');
-  $('lc').textContent=s.rp;$('ln').textContent=s.vn;$('ld').textContent=s.ld;
-  $('ch').textContent=s.n+'’s love matches for 2027';
-  const ps=S.map((o,j)=>({j,...pair(i,j)})).filter(p=>p.j!==i).sort((a,b)=>b.sc-a.sc);
-  const self=pair(i,i);
-  $('top3').innerHTML=ps.slice(0,3).map((p,r)=>`<div class="tm"><em>${['Best match','Runner-up','Third place'][r]}</em><span class="g">${S[p.j].g}︎</span><h3>${S[p.j].n}</h3><div class="sc">${p.sc}<small>%</small></div><span class="note">${p.asp} · best month: ${MOF[p.bm]}</span></div>`).join('');
-  $('list').innerHTML=[...ps,{j:i,...self}].map(p=>`<details><summary><span class="g">${S[p.j].g}︎</span><span class="nm">${S[p.j].n}${p.j===i?' (same sign)':''}<small>${p.lab} · ${p.asp}</small></span><span class="bar"><i style="width:${p.sc}%"></i></span><span class="pc">${p.sc}%</span><span class="chev" aria-hidden="true"><span class="op">Details</span><span class="cl">Hide</span><i></i></span></summary>${cdetail(i,p.j,p)}</details>`).join('');
-  ['navcta','cta1','cta2'].forEach(id=>$(id).href=utm(s.k));
-  if(location.hash!=='#'+s.k)history.replaceState(null,'','#'+s.k);
+  $('rg').textContent=s.g+'\uFE0E';$('rn').textContent=s.n+' in 2027: '+s.t.toLowerCase();
+  $('rm').textContent=s.d+' · '+EL[i%4]+' sign';
+  $('ro').textContent=s.o;
+  $('rpk').textContent='Most romantic months: '+PEAK[i].map(m=>MOF[m]).join(', ')+'.';
+  $('ch').textContent='Your top 3 matches in 2027';
+  const ps=S.map((o,j)=>({j,...pair(i,j)})).filter(p=>p.j!==i).sort((a,b)=>b.sc-a.sc).slice(0,3);
+  TOPM=MEN[(ORD[ps[0].j]||[0])[0]];
+  $('matches').innerHTML=ps.map((p,r)=>{const b=p.j,nb=S[b].n;const L=(ORD[b]||[]).map(k=>MEN[k]);
+    return `<article class="mx"><div class="mxh"><span class="g">${S[b].g}\uFE0E</span><div><em>${['Best match','Runner-up','Third place'][r]}</em><div class="mxn"><h3>${nb}</h3><small>${p.lab} · ${p.asp}</small></div></div><b class="mxp">${p.sc}<small>%</small></b></div><div class="ms"><h4 class="msh2">${nb} singles online now</h4><div class="mgrid">${L.map(m=>card(m,i,0,1)).join('')}<a class="more" href="${JOIN}" target="_blank" rel="noopener"><span class="dots">•••</span><b>More ${nb} singles</b><small>See all on DateMyAge</small></a></div></div><details class="mxd"><summary><span class="mxi">💡︎</span><span>How to win ${/^[AEIOU]/.test(nb)?'an':'a'} ${nb} over</span><span class="mxs"><span class="op">Show tips</span><span class="cl">Hide</span><i></i></span></summary><p class="mxt">${CLICK[dist(i,b)]}</p><div class="tips"><div><h4>How ${/^[AEIOU]/.test(nb)?'an':'a'} ${nb} talks</h4><p>${TALK[b]}</p></div><div><h4>First-message hook</h4><p>${MSG[b]}</p></div><div><h4>Date idea</h4><p>${DATEI[b]}.</p></div></div></details></article>`}).join('');
+  ['navcta','cta2'].forEach(id=>$(id).href=utm(s.k));
+  if(location.hash!=='#'+s.k)try{history.replaceState(null,'','#'+s.k)}catch(e){}
   
   if(scroll)$('reading').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 };
@@ -484,8 +673,6 @@ const show=(i,scroll)=>{
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)show(+b.dataset.i,true)});
 $('wheel').addEventListener('click',e=>{const g=e.target.closest('.seg');if(g)show(+g.dataset.i,true)});
 $('wheel').addEventListener('keydown',e=>{const g=e.target.closest('.seg');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(+g.dataset.i,true)}});
-$('bm').addEventListener('change',fillDays);
-$('go').addEventListener('click',()=>show(signOf(+$('bm').value,+$('bd').value),true));
 const fromHash=()=>{const k=location.hash.slice(1),i=S.findIndex(s=>s.k===k);return i};
 window.addEventListener('hashchange',()=>{const i=fromHash();if(i>=0)show(i,false)});
 
@@ -504,7 +691,60 @@ gar.innerHTML=out};
 const gro=new ResizeObserver(drawGar);gro.observe(gar);
 
 document.addEventListener('click',e=>{const bt=e.target.closest('.nvb');if(!bt)return;const tr=bt.closest('.ms').querySelector('.mtr');tr.scrollBy({left:(+bt.dataset.d)*tr.clientWidth*.8})});
-const now=new Date();$('bm').value=now.getMonth();fillDays();$('bd').value=now.getDate();
+/* sign-up modal (prototype: nothing is sent or stored) */
+{
+const ov=$('su'),R={iam:null,look:null};
+const seg=(id,v)=>{document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};
+const err=(id,msg)=>{const e=$(id);e.textContent=msg||'';e.parentElement.classList.toggle('bad',!!msg)};
+const okName=v=>/^[\p{L}][\p{L} '\-]*$/u.test(v.trim());
+const bdMsg=v=>{const m=v.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(!m)return 'Please enter a valid date.';const mo=+m[1],d=+m[2],y=+m[3],dt=new Date(y,mo-1,d);if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d||y<1900)return 'Please enter a valid date.';const now=new Date(),age=now.getFullYear()-y-((now.getMonth()<mo-1||(now.getMonth()===mo-1&&now.getDate()<d))?1:0);if(dt>now)return 'Please enter a valid date.';if(age<18)return 'You must be 18 or older to join.';return ''};
+const v1=()=>{$('sNext').disabled=!(R.iam&&R.look&&okName($('sName').value)&&!bdMsg($('sBd').value)&&$('sTerms').checked)};
+const v2=()=>{$('sGo').disabled=!(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('sEm').value.trim())&&$('sPw').value.length>=6)};
+const show=n=>{if(n===3&&$('suChat'))$('suChat').textContent='Open chat with '+CUR;['st1','st2','st3','st4'].forEach((id,i)=>$(id).hidden=i!==n-1)};
+let last=null,CUR='';
+const aN=n=>(/^(8|11|18)/.test(String(n))?'an ':'a ')+n;
+const BIO=['My favorite place is anywhere near the sea.','Coffee first, adventures after.','Looking for someone to share good food and long talks with.','Weekend hiker, weekday dreamer.','Life is better with a little music and a lot of laughter.','Happiest on a road trip with the windows down.','I cook a mean risotto. Ask me about it.','Old soul, new chapter.','Dog person, but cats seem to like me.','Bookshops, galleries and rainy-day cafés.','Still believe in handwritten notes.','Ready to meet someone who gets me.','Traveled to 30 countries, still counting.','Simple pleasures: sunsets, jazz, good company.'];
+const open=pi=>{const m=MEN[pi];const p=[m[0],m[1],m[2],SG[pi],UIMG?UIMG[m[4]]:'img/u_'+m[4]+'.jpg'];last=document.activeElement;
+  CUR=p[0];$('suImg').src=p[4]||'';$('suNm').textContent=`${p[0]}, ${p[1]}`;$('suBio').textContent=BIO[pi%BIO.length];$('suTp').textContent=`${S[p[3]].n} · ${p[2]}`;$('suPh').textContent=4+pi*3%9;$('suVd').textContent=1+pi%4;
+  {const b2=document.querySelector('.su-bubs .b2');b2.style.animation='none';b2.offsetWidth;b2.style.animation='';}
+  $('suB1').textContent=`Hi ${p[0]}! The stars say we’re ${aN(pair(CS,p[3]).sc)}% match in 2027 :)`;
+  $('suT').textContent=`Want to chat with ${p[0]}?`;
+  $('suS1').textContent='';$('suS1').append(`To open a chat with ${p[0]}, create your free account first.`,document.createElement('br'),'It takes less than a minute.');
+  document.querySelectorAll('.su-sw .su-link[data-to="4"]').forEach(l=>{l.parentElement.firstChild.textContent='Already have an account?';if(!(l.previousSibling&&l.previousSibling.nodeName==='BR'))l.before(document.createElement('br'));l.textContent='Log in';if(!l.nextSibling||l.nextSibling.nodeType!==3)l.after(' ');l.nextSibling.textContent=`and go straight to the chat with ${p[0]}.`});
+  $('suS2').textContent=`Almost done! Add your email and password, and your chat with ${p[0]} opens right away.`;
+  $('suS4').textContent=`Welcome back! Log in and we’ll take you straight to your chat with ${p[0]}.`;
+  R.iam=null;R.look=null;seg('sIam',R.iam);seg('sLook',R.look);
+  show(1);v1();v2();ov.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('sName').focus(),50)};
+const close=()=>{ov.hidden=true;document.body.style.overflow='';last&&last.focus&&last.focus()};
+document.addEventListener('click',e=>{const a=e.target.closest('.pf[data-p],.mp[data-p]');if(!a)return;e.preventDefault();open(+a.dataset.p)});
+$('suX').onclick=close;
+$('openChat').onclick=()=>open(MEN.indexOf(TOPM));ov.addEventListener('click',e=>{if(e.target===ov)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close();const c=e.target.closest&&e.target.closest('.pf[data-p],.mp[data-p]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(+c.dataset.p)}});
+$('sIam').onclick=e=>{const b=e.target.closest('button');if(!b)return;R.iam=b.dataset.v;seg('sIam',R.iam);v1()};
+$('sLook').onclick=e=>{const b=e.target.closest('button');if(!b)return;R.look=b.dataset.v;seg('sLook',R.look);v1()};
+$('sName').addEventListener('blur',e=>{const v=e.target.value;err('eName',v&&!okName(v)?'Only letters are allowed.':'')});
+$('sName').addEventListener('input',e=>{if(okName(e.target.value))err('eName','');v1()});
+$('sBd').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'').slice(0,8);if(d.length>4)d=d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4);else if(d.length>2)d=d.slice(0,2)+'/'+d.slice(2);e.target.value=d;if(!bdMsg(d))err('eBd','');v1()});
+$('sBd').addEventListener('blur',e=>{const v=e.target.value;err('eBd',v?bdMsg(v):'')});
+$('sTerms').onchange=v1;
+document.querySelectorAll('.su-link').forEach(b=>b.onclick=()=>{show(+b.dataset.to);setTimeout(()=>(b.dataset.to==='4'?$('lEm'):$('sName')).focus(),50)});
+const EMR=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const vl=()=>{$('lGo').disabled=!(EMR.test($('lEm').value.trim())&&$('lPw').value.length>0)};
+$('lEm').addEventListener('blur',e=>{const v=e.target.value.trim();err('elEm',v&&!EMR.test(v)?'Please enter a valid email address.':'')});
+$('lEm').addEventListener('input',()=>{err('elEm','');vl()});
+$('lPw').addEventListener('input',()=>{err('elPw','');vl()});
+$('lEye').onclick=()=>{const i=$('lPw');i.type=i.type==='password'?'text':'password'};
+$('lGo').onclick=()=>{$('suDone').textContent=`Welcome back! Your chat with ${CUR} is ready.`;show(3)};
+$('sNext').onclick=()=>{show(2);setTimeout(()=>$('sEm').focus(),50)};
+$('sEm').addEventListener('blur',e=>{const v=e.target.value.trim();err('eEm',v&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'Please enter a valid email address.':'')});
+$('sEm').addEventListener('input',()=>{err('eEm','');v2()});
+$('sPw').addEventListener('blur',e=>{const v=e.target.value;err('ePw',v&&v.length<6?'Password must be at least 6 characters.':'')});
+$('sPw').addEventListener('input',e=>{if(e.target.value.length>=6)err('ePw','');v2()});
+$('sEye').onclick=()=>{const i=$('sPw');i.type=i.type==='password'?'text':'password'};
+$('sGo').onclick=()=>{$('suDone').textContent=`Welcome, ${$('sName').value.trim()}! Your chat with ${CUR} is ready.`;show(3)};
+}
+
+const now=new Date();
 const hi=fromHash();show(hi>=0?hi:signOf(now.getMonth(),now.getDate()),false);
 }
 </script>
